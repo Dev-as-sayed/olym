@@ -1,0 +1,322 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+//////////////////////////////////////
+// ENUMS
+//////////////////////////////////////
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum AuthProvider {
+  CREDENTIALS
+  GOOGLE
+  FACEBOOK
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentMethod {
+  BKASH
+  NAGAD
+  ROCKET
+  COD
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum DeliveryPartner {
+  PATHAO
+  STEADFAST
+}
+
+enum ProductStatus {
+  ACTIVE
+  OUT_OF_STOCK
+  DRAFT
+}
+
+enum DeliveryStatus {
+  PENDING
+  PICKED_UP
+  IN_TRANSIT
+  OUT_FOR_DELIVERY
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+//////////////////////////////////////
+// USER & AUTH
+//////////////////////////////////////
+
+model User {
+  id        String  @id @default(uuid())
+  name      String?
+  email     String? @unique
+  phone     String? @unique
+  password  String?
+  role      Role    @default(USER)
+
+  provider  AuthProvider @default(CREDENTIALS)
+  image     String?
+
+  emailVerified DateTime?
+
+  accounts  Account[]
+  sessions  Session[]
+
+  addresses Address[]
+  orders    Order[]
+  reviews   Review[]
+  payments  Payment[]   // ✅ ADD THIS
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+
+model Account {
+  id                String  @id @default(uuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+
+model Session {
+  id           String   @id @default(uuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+
+model Address {
+  id     String @id @default(uuid())
+  userId String
+
+  fullName String
+  phone    String
+  division String
+  district String
+  area     String
+  address  String
+
+  user   User    @relation(fields: [userId], references: [id])
+  orders Order[]
+
+  createdAt DateTime @default(now())
+}
+
+model PhoneOTP {
+  id        String   @id @default(uuid())
+  phone     String
+  otpHash   String
+  expiresAt DateTime
+  used      Boolean  @default(false)
+
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+
+//////////////////////////////////////
+// PRODUCT
+//////////////////////////////////////
+
+model Category {
+  id   String @id @default(uuid())
+  name String
+  slug String @unique
+
+  products Product[]
+}
+
+
+
+model Product {
+  id          String @id @default(uuid())
+  name        String
+  slug        String @unique
+  description String
+  price       Float
+  discount    Float  @default(0)
+  stock       Int
+
+  status      ProductStatus @default(DRAFT) 
+
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  images     ProductImage[]
+  reviews    Review[]
+  orderItems OrderItem[] // ✅ ADD THIS
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ProductImage {
+  id        String @id @default(uuid())
+  url       String
+  productId String
+
+  product Product @relation(fields: [productId], references: [id])
+}
+
+//////////////////////////////////////
+// ORDER & PAYMENT
+//////////////////////////////////////
+
+model Order {
+  id        String @id @default(uuid())
+  userId    String
+  addressId String
+
+  totalAmount   Float
+  deliveryFee   Float
+  paymentMethod PaymentMethod
+  paymentStatus PaymentStatus @default(PENDING)
+  orderStatus   OrderStatus   @default(PENDING)
+
+  user     User        @relation(fields: [userId], references: [id])
+  address  Address     @relation(fields: [addressId], references: [id])
+  items    OrderItem[]
+  payment  Payment?
+  delivery Delivery?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model OrderItem {
+  id        String @id @default(uuid())
+  orderId   String
+  productId String
+
+  quantity Int
+  price    Float
+
+  order   Order   @relation(fields: [orderId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+}
+
+model Payment {
+  id            String   @id @default(uuid())
+  orderId       String   @unique   // ✅ REQUIRED
+  userId        String
+
+  provider      PaymentMethod
+  amount        Float
+  status        PaymentStatus @default(PENDING)
+  senderPhone    String?  // For bKash/Nagad/Rocket
+  receiverPhone  String?  // For merchant account
+  reference      String?  // Merchant invoice number
+
+  transactionId String?
+  rawResponse   Json?
+
+  order Order @relation(fields: [orderId], references: [id])
+  user  User  @relation(fields: [userId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+//////////////////////////////////////
+// DELIVERY
+//////////////////////////////////////
+
+model Delivery {
+  id           String          @id @default(uuid())
+  orderId      String          @unique
+  partner      DeliveryPartner
+  trackingCode String?
+
+  estimatedDelivery DateTime?  // Estimated delivery time
+  deliveredAt       DateTime?  // Actual delivery time
+  recipientName     String?    // Who received it
+  recipientPhone    String?    // Contact of recipient
+
+  status       DeliveryStatus @default(PENDING)
+
+  order Order @relation(fields: [orderId], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+//////////////////////////////////////
+// REVIEW
+//////////////////////////////////////
+
+
+
+model Review {
+  id        String   @id @default(uuid())
+  rating    Int
+  comment   String?
+  userId    String
+  productId String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
+
+  @@unique([userId, productId]) // one review per product per user
+}
