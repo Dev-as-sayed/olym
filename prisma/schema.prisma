@@ -29,48 +29,24 @@ enum AuthProvider {
   FACEBOOK
 }
 
-enum OrderStatus {
+enum InquiryStatus {
   PENDING
-  CONFIRMED
-  PROCESSING
-  SHIPPED
-  DELIVERED
-  CANCELLED
+  CONTACTED
+  RESOLVED
+  CLOSED
 }
 
-enum PaymentMethod {
-  BKASH
-  NAGAD
-  ROCKET
-  COD
-}
-
-enum PaymentStatus {
-  PENDING
-  PAID
-  FAILED
-  REFUNDED
-}
-
-enum DeliveryPartner {
-  PATHAO
-  STEADFAST
+enum InquiryPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
 }
 
 enum ProductStatus {
   ACTIVE
   OUT_OF_STOCK
   DRAFT
-}
-
-enum DeliveryStatus {
-  PENDING
-  PICKED_UP
-  IN_TRANSIT
-  OUT_FOR_DELIVERY
-  DELIVERED
-  FAILED
-  RETURNED
 }
 
 //////////////////////////////////////
@@ -94,15 +70,12 @@ model User {
   sessions  Session[]
 
   addresses Address[]
-  orders    Order[]
+  inquiries Inquiry[]
   reviews   Review[]
-  payments  Payment[]   // ✅ ADD THIS
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
-
-
 
 model Account {
   id                String  @id @default(uuid())
@@ -124,7 +97,6 @@ model Account {
   @@unique([provider, providerAccountId])
 }
 
-
 model Session {
   id           String   @id @default(uuid())
   sessionToken String   @unique
@@ -134,7 +106,6 @@ model Session {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
 
-
 model VerificationToken {
   identifier String
   token      String   @unique
@@ -142,7 +113,6 @@ model VerificationToken {
 
   @@unique([identifier, token])
 }
-
 
 model Address {
   id     String @id @default(uuid())
@@ -155,8 +125,8 @@ model Address {
   area     String
   address  String
 
-  user   User    @relation(fields: [userId], references: [id])
-  orders Order[]
+  user      User       @relation(fields: [userId], references: [id])
+  inquiries Inquiry[]
 
   createdAt DateTime @default(now())
 }
@@ -173,7 +143,6 @@ model PhoneOTP {
   @@index([phone])
 }
 
-
 //////////////////////////////////////
 // PRODUCT
 //////////////////////////////////////
@@ -185,8 +154,6 @@ model Category {
 
   products Product[]
 }
-
-
 
 model Product {
   id          String @id @default(uuid())
@@ -204,7 +171,7 @@ model Product {
 
   images     ProductImage[]
   reviews    Review[]
-  orderItems OrderItem[] // ✅ ADD THIS
+  inquiries  Inquiry[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -219,92 +186,55 @@ model ProductImage {
 }
 
 //////////////////////////////////////
-// ORDER & PAYMENT
+// INQUIRY (Replaces Order/Payment/Delivery)
 //////////////////////////////////////
 
-model Order {
+model Inquiry {
   id        String @id @default(uuid())
   userId    String
-  addressId String
-
-  totalAmount   Float
-  deliveryFee   Float
-  paymentMethod PaymentMethod
-  paymentStatus PaymentStatus @default(PENDING)
-  orderStatus   OrderStatus   @default(PENDING)
-
-  user     User        @relation(fields: [userId], references: [id])
-  address  Address     @relation(fields: [addressId], references: [id])
-  items    OrderItem[]
-  payment  Payment?
-  delivery Delivery?
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
-model OrderItem {
-  id        String @id @default(uuid())
-  orderId   String
+  addressId String?
   productId String
 
-  quantity Int
-  price    Float
+  // Customer Information
+  customerName  String
+  customerEmail String?
+  customerPhone String
 
-  order   Order   @relation(fields: [orderId], references: [id])
-  product Product @relation(fields: [productId], references: [id])
-}
+  // Inquiry Details
+  quantity      Int     @default(1)
+  message       String?
+  preferredContact String? // Phone, Email, WhatsApp etc.
+  preferredTime    String? // Preferred contact time
 
-model Payment {
-  id            String   @id @default(uuid())
-  orderId       String   @unique   // ✅ REQUIRED
-  userId        String
+  // Status & Priority
+  status        InquiryStatus @default(PENDING)
+  priority      InquiryPriority @default(MEDIUM)
 
-  provider      PaymentMethod
-  amount        Float
-  status        PaymentStatus @default(PENDING)
-  senderPhone    String?  // For bKash/Nagad/Rocket
-  receiverPhone  String?  // For merchant account
-  reference      String?  // Merchant invoice number
+  // Admin Notes
+  adminNotes    String?
+  assignedTo    String? // Admin user ID or name
 
-  transactionId String?
-  rawResponse   Json?
+  // Follow up
+  lastContacted DateTime?
+  nextFollowUp  DateTime?
 
-  order Order @relation(fields: [orderId], references: [id])
-  user  User  @relation(fields: [userId], references: [id])
+  // Relationships
+  user      User     @relation(fields: [userId], references: [id])
+  address   Address? @relation(fields: [addressId], references: [id])
+  product   Product  @relation(fields: [productId], references: [id])
 
+  // Tracking
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-}
 
-
-//////////////////////////////////////
-// DELIVERY
-//////////////////////////////////////
-
-model Delivery {
-  id           String          @id @default(uuid())
-  orderId      String          @unique
-  partner      DeliveryPartner
-  trackingCode String?
-
-  estimatedDelivery DateTime?  // Estimated delivery time
-  deliveredAt       DateTime?  // Actual delivery time
-  recipientName     String?    // Who received it
-  recipientPhone    String?    // Contact of recipient
-
-  status       DeliveryStatus @default(PENDING)
-
-  order Order @relation(fields: [orderId], references: [id])
-
-  createdAt DateTime @default(now())
+  @@index([status])
+  @@index([priority])
+  @@index([createdAt])
 }
 
 //////////////////////////////////////
 // REVIEW
 //////////////////////////////////////
-
-
 
 model Review {
   id        String   @id @default(uuid())

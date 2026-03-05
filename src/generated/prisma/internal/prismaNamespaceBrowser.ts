@@ -58,10 +58,7 @@ export const ModelName = {
   Category: 'Category',
   Product: 'Product',
   ProductImage: 'ProductImage',
-  Order: 'Order',
-  OrderItem: 'OrderItem',
-  Payment: 'Payment',
-  Delivery: 'Delivery',
+  Inquiry: 'Inquiry',
   Review: 'Review'
 } as const
 
@@ -197,66 +194,29 @@ export const ProductImageScalarFieldEnum = {
 export type ProductImageScalarFieldEnum = (typeof ProductImageScalarFieldEnum)[keyof typeof ProductImageScalarFieldEnum]
 
 
-export const OrderScalarFieldEnum = {
+export const InquiryScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   addressId: 'addressId',
-  totalAmount: 'totalAmount',
-  deliveryFee: 'deliveryFee',
-  paymentMethod: 'paymentMethod',
-  paymentStatus: 'paymentStatus',
-  orderStatus: 'orderStatus',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type OrderScalarFieldEnum = (typeof OrderScalarFieldEnum)[keyof typeof OrderScalarFieldEnum]
-
-
-export const OrderItemScalarFieldEnum = {
-  id: 'id',
-  orderId: 'orderId',
   productId: 'productId',
+  customerName: 'customerName',
+  customerEmail: 'customerEmail',
+  customerPhone: 'customerPhone',
   quantity: 'quantity',
-  price: 'price'
-} as const
-
-export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof typeof OrderItemScalarFieldEnum]
-
-
-export const PaymentScalarFieldEnum = {
-  id: 'id',
-  orderId: 'orderId',
-  userId: 'userId',
-  provider: 'provider',
-  amount: 'amount',
+  message: 'message',
+  preferredContact: 'preferredContact',
+  preferredTime: 'preferredTime',
   status: 'status',
-  senderPhone: 'senderPhone',
-  receiverPhone: 'receiverPhone',
-  reference: 'reference',
-  transactionId: 'transactionId',
-  rawResponse: 'rawResponse',
+  priority: 'priority',
+  adminNotes: 'adminNotes',
+  assignedTo: 'assignedTo',
+  lastContacted: 'lastContacted',
+  nextFollowUp: 'nextFollowUp',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
-export type PaymentScalarFieldEnum = (typeof PaymentScalarFieldEnum)[keyof typeof PaymentScalarFieldEnum]
-
-
-export const DeliveryScalarFieldEnum = {
-  id: 'id',
-  orderId: 'orderId',
-  partner: 'partner',
-  trackingCode: 'trackingCode',
-  estimatedDelivery: 'estimatedDelivery',
-  deliveredAt: 'deliveredAt',
-  recipientName: 'recipientName',
-  recipientPhone: 'recipientPhone',
-  status: 'status',
-  createdAt: 'createdAt'
-} as const
-
-export type DeliveryScalarFieldEnum = (typeof DeliveryScalarFieldEnum)[keyof typeof DeliveryScalarFieldEnum]
+export type InquiryScalarFieldEnum = (typeof InquiryScalarFieldEnum)[keyof typeof InquiryScalarFieldEnum]
 
 
 export const ReviewScalarFieldEnum = {
@@ -280,14 +240,6 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const NullableJsonNullValueInput = {
-  DbNull: DbNull,
-  JsonNull: JsonNull
-} as const
-
-export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -302,13 +254,4 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

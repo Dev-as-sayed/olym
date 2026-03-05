@@ -26,44 +26,24 @@ export const AuthProvider = {
 export type AuthProvider = (typeof AuthProvider)[keyof typeof AuthProvider]
 
 
-export const OrderStatus = {
+export const InquiryStatus = {
   PENDING: 'PENDING',
-  CONFIRMED: 'CONFIRMED',
-  PROCESSING: 'PROCESSING',
-  SHIPPED: 'SHIPPED',
-  DELIVERED: 'DELIVERED',
-  CANCELLED: 'CANCELLED'
+  CONTACTED: 'CONTACTED',
+  RESOLVED: 'RESOLVED',
+  CLOSED: 'CLOSED'
 } as const
 
-export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+export type InquiryStatus = (typeof InquiryStatus)[keyof typeof InquiryStatus]
 
 
-export const PaymentMethod = {
-  BKASH: 'BKASH',
-  NAGAD: 'NAGAD',
-  ROCKET: 'ROCKET',
-  COD: 'COD'
+export const InquiryPriority = {
+  LOW: 'LOW',
+  MEDIUM: 'MEDIUM',
+  HIGH: 'HIGH',
+  URGENT: 'URGENT'
 } as const
 
-export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
-
-
-export const PaymentStatus = {
-  PENDING: 'PENDING',
-  PAID: 'PAID',
-  FAILED: 'FAILED',
-  REFUNDED: 'REFUNDED'
-} as const
-
-export type PaymentStatus = (typeof PaymentStatus)[keyof typeof PaymentStatus]
-
-
-export const DeliveryPartner = {
-  PATHAO: 'PATHAO',
-  STEADFAST: 'STEADFAST'
-} as const
-
-export type DeliveryPartner = (typeof DeliveryPartner)[keyof typeof DeliveryPartner]
+export type InquiryPriority = (typeof InquiryPriority)[keyof typeof InquiryPriority]
 
 
 export const ProductStatus = {
@@ -73,16 +53,3 @@ export const ProductStatus = {
 } as const
 
 export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
-
-
-export const DeliveryStatus = {
-  PENDING: 'PENDING',
-  PICKED_UP: 'PICKED_UP',
-  IN_TRANSIT: 'IN_TRANSIT',
-  OUT_FOR_DELIVERY: 'OUT_FOR_DELIVERY',
-  DELIVERED: 'DELIVERED',
-  FAILED: 'FAILED',
-  RETURNED: 'RETURNED'
-} as const
-
-export type DeliveryStatus = (typeof DeliveryStatus)[keyof typeof DeliveryStatus]

@@ -90,25 +90,10 @@ export type Product = Prisma.ProductModel
  */
 export type ProductImage = Prisma.ProductImageModel
 /**
- * Model Order
+ * Model Inquiry
  * 
  */
-export type Order = Prisma.OrderModel
-/**
- * Model OrderItem
- * 
- */
-export type OrderItem = Prisma.OrderItemModel
-/**
- * Model Payment
- * 
- */
-export type Payment = Prisma.PaymentModel
-/**
- * Model Delivery
- * 
- */
-export type Delivery = Prisma.DeliveryModel
+export type Inquiry = Prisma.InquiryModel
 /**
  * Model Review
  * 

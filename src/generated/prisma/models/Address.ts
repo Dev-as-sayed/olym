@@ -215,7 +215,7 @@ export type AddressWhereInput = {
   address?: Prisma.StringFilter<"Address"> | string
   createdAt?: Prisma.DateTimeFilter<"Address"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  orders?: Prisma.OrderListRelationFilter
+  inquiries?: Prisma.InquiryListRelationFilter
 }
 
 export type AddressOrderByWithRelationInput = {
@@ -229,7 +229,7 @@ export type AddressOrderByWithRelationInput = {
   address?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
-  orders?: Prisma.OrderOrderByRelationAggregateInput
+  inquiries?: Prisma.InquiryOrderByRelationAggregateInput
 }
 
 export type AddressWhereUniqueInput = Prisma.AtLeast<{
@@ -246,7 +246,7 @@ export type AddressWhereUniqueInput = Prisma.AtLeast<{
   address?: Prisma.StringFilter<"Address"> | string
   createdAt?: Prisma.DateTimeFilter<"Address"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  orders?: Prisma.OrderListRelationFilter
+  inquiries?: Prisma.InquiryListRelationFilter
 }, "id">
 
 export type AddressOrderByWithAggregationInput = {
@@ -289,7 +289,7 @@ export type AddressCreateInput = {
   address: string
   createdAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutAddressesInput
-  orders?: Prisma.OrderCreateNestedManyWithoutAddressInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutAddressInput
 }
 
 export type AddressUncheckedCreateInput = {
@@ -302,7 +302,7 @@ export type AddressUncheckedCreateInput = {
   area: string
   address: string
   createdAt?: Date | string
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutAddressInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutAddressInput
 }
 
 export type AddressUpdateInput = {
@@ -315,7 +315,7 @@ export type AddressUpdateInput = {
   address?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutAddressesNestedInput
-  orders?: Prisma.OrderUpdateManyWithoutAddressNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutAddressNestedInput
 }
 
 export type AddressUncheckedUpdateInput = {
@@ -328,7 +328,7 @@ export type AddressUncheckedUpdateInput = {
   area?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutAddressNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutAddressNestedInput
 }
 
 export type AddressCreateManyInput = {
@@ -412,9 +412,9 @@ export type AddressMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
 }
 
-export type AddressScalarRelationFilter = {
-  is?: Prisma.AddressWhereInput
-  isNot?: Prisma.AddressWhereInput
+export type AddressNullableScalarRelationFilter = {
+  is?: Prisma.AddressWhereInput | null
+  isNot?: Prisma.AddressWhereInput | null
 }
 
 export type AddressCreateNestedManyWithoutUserInput = {
@@ -459,18 +459,20 @@ export type AddressUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.AddressScalarWhereInput | Prisma.AddressScalarWhereInput[]
 }
 
-export type AddressCreateNestedOneWithoutOrdersInput = {
-  create?: Prisma.XOR<Prisma.AddressCreateWithoutOrdersInput, Prisma.AddressUncheckedCreateWithoutOrdersInput>
-  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutOrdersInput
+export type AddressCreateNestedOneWithoutInquiriesInput = {
+  create?: Prisma.XOR<Prisma.AddressCreateWithoutInquiriesInput, Prisma.AddressUncheckedCreateWithoutInquiriesInput>
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutInquiriesInput
   connect?: Prisma.AddressWhereUniqueInput
 }
 
-export type AddressUpdateOneRequiredWithoutOrdersNestedInput = {
-  create?: Prisma.XOR<Prisma.AddressCreateWithoutOrdersInput, Prisma.AddressUncheckedCreateWithoutOrdersInput>
-  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutOrdersInput
-  upsert?: Prisma.AddressUpsertWithoutOrdersInput
+export type AddressUpdateOneWithoutInquiriesNestedInput = {
+  create?: Prisma.XOR<Prisma.AddressCreateWithoutInquiriesInput, Prisma.AddressUncheckedCreateWithoutInquiriesInput>
+  connectOrCreate?: Prisma.AddressCreateOrConnectWithoutInquiriesInput
+  upsert?: Prisma.AddressUpsertWithoutInquiriesInput
+  disconnect?: Prisma.AddressWhereInput | boolean
+  delete?: Prisma.AddressWhereInput | boolean
   connect?: Prisma.AddressWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.AddressUpdateToOneWithWhereWithoutOrdersInput, Prisma.AddressUpdateWithoutOrdersInput>, Prisma.AddressUncheckedUpdateWithoutOrdersInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.AddressUpdateToOneWithWhereWithoutInquiriesInput, Prisma.AddressUpdateWithoutInquiriesInput>, Prisma.AddressUncheckedUpdateWithoutInquiriesInput>
 }
 
 export type AddressCreateWithoutUserInput = {
@@ -482,7 +484,7 @@ export type AddressCreateWithoutUserInput = {
   area: string
   address: string
   createdAt?: Date | string
-  orders?: Prisma.OrderCreateNestedManyWithoutAddressInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutAddressInput
 }
 
 export type AddressUncheckedCreateWithoutUserInput = {
@@ -494,7 +496,7 @@ export type AddressUncheckedCreateWithoutUserInput = {
   area: string
   address: string
   createdAt?: Date | string
-  orders?: Prisma.OrderUncheckedCreateNestedManyWithoutAddressInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutAddressInput
 }
 
 export type AddressCreateOrConnectWithoutUserInput = {
@@ -538,7 +540,7 @@ export type AddressScalarWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Address"> | Date | string
 }
 
-export type AddressCreateWithoutOrdersInput = {
+export type AddressCreateWithoutInquiriesInput = {
   id?: string
   fullName: string
   phone: string
@@ -550,7 +552,7 @@ export type AddressCreateWithoutOrdersInput = {
   user: Prisma.UserCreateNestedOneWithoutAddressesInput
 }
 
-export type AddressUncheckedCreateWithoutOrdersInput = {
+export type AddressUncheckedCreateWithoutInquiriesInput = {
   id?: string
   userId: string
   fullName: string
@@ -562,23 +564,23 @@ export type AddressUncheckedCreateWithoutOrdersInput = {
   createdAt?: Date | string
 }
 
-export type AddressCreateOrConnectWithoutOrdersInput = {
+export type AddressCreateOrConnectWithoutInquiriesInput = {
   where: Prisma.AddressWhereUniqueInput
-  create: Prisma.XOR<Prisma.AddressCreateWithoutOrdersInput, Prisma.AddressUncheckedCreateWithoutOrdersInput>
+  create: Prisma.XOR<Prisma.AddressCreateWithoutInquiriesInput, Prisma.AddressUncheckedCreateWithoutInquiriesInput>
 }
 
-export type AddressUpsertWithoutOrdersInput = {
-  update: Prisma.XOR<Prisma.AddressUpdateWithoutOrdersInput, Prisma.AddressUncheckedUpdateWithoutOrdersInput>
-  create: Prisma.XOR<Prisma.AddressCreateWithoutOrdersInput, Prisma.AddressUncheckedCreateWithoutOrdersInput>
+export type AddressUpsertWithoutInquiriesInput = {
+  update: Prisma.XOR<Prisma.AddressUpdateWithoutInquiriesInput, Prisma.AddressUncheckedUpdateWithoutInquiriesInput>
+  create: Prisma.XOR<Prisma.AddressCreateWithoutInquiriesInput, Prisma.AddressUncheckedCreateWithoutInquiriesInput>
   where?: Prisma.AddressWhereInput
 }
 
-export type AddressUpdateToOneWithWhereWithoutOrdersInput = {
+export type AddressUpdateToOneWithWhereWithoutInquiriesInput = {
   where?: Prisma.AddressWhereInput
-  data: Prisma.XOR<Prisma.AddressUpdateWithoutOrdersInput, Prisma.AddressUncheckedUpdateWithoutOrdersInput>
+  data: Prisma.XOR<Prisma.AddressUpdateWithoutInquiriesInput, Prisma.AddressUncheckedUpdateWithoutInquiriesInput>
 }
 
-export type AddressUpdateWithoutOrdersInput = {
+export type AddressUpdateWithoutInquiriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
   phone?: Prisma.StringFieldUpdateOperationsInput | string
@@ -590,7 +592,7 @@ export type AddressUpdateWithoutOrdersInput = {
   user?: Prisma.UserUpdateOneRequiredWithoutAddressesNestedInput
 }
 
-export type AddressUncheckedUpdateWithoutOrdersInput = {
+export type AddressUncheckedUpdateWithoutInquiriesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   fullName?: Prisma.StringFieldUpdateOperationsInput | string
@@ -622,7 +624,7 @@ export type AddressUpdateWithoutUserInput = {
   area?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  orders?: Prisma.OrderUpdateManyWithoutAddressNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutAddressNestedInput
 }
 
 export type AddressUncheckedUpdateWithoutUserInput = {
@@ -634,7 +636,7 @@ export type AddressUncheckedUpdateWithoutUserInput = {
   area?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  orders?: Prisma.OrderUncheckedUpdateManyWithoutAddressNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutAddressNestedInput
 }
 
 export type AddressUncheckedUpdateManyWithoutUserInput = {
@@ -654,11 +656,11 @@ export type AddressUncheckedUpdateManyWithoutUserInput = {
  */
 
 export type AddressCountOutputType = {
-  orders: number
+  inquiries: number
 }
 
 export type AddressCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  orders?: boolean | AddressCountOutputTypeCountOrdersArgs
+  inquiries?: boolean | AddressCountOutputTypeCountInquiriesArgs
 }
 
 /**
@@ -674,8 +676,8 @@ export type AddressCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
 /**
  * AddressCountOutputType without action
  */
-export type AddressCountOutputTypeCountOrdersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OrderWhereInput
+export type AddressCountOutputTypeCountInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InquiryWhereInput
 }
 
 
@@ -690,7 +692,7 @@ export type AddressSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   address?: boolean
   createdAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  orders?: boolean | Prisma.Address$ordersArgs<ExtArgs>
+  inquiries?: boolean | Prisma.Address$inquiriesArgs<ExtArgs>
   _count?: boolean | Prisma.AddressCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["address"]>
 
@@ -735,7 +737,7 @@ export type AddressSelectScalar = {
 export type AddressOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fullName" | "phone" | "division" | "district" | "area" | "address" | "createdAt", ExtArgs["result"]["address"]>
 export type AddressInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  orders?: boolean | Prisma.Address$ordersArgs<ExtArgs>
+  inquiries?: boolean | Prisma.Address$inquiriesArgs<ExtArgs>
   _count?: boolean | Prisma.AddressCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type AddressIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -749,7 +751,7 @@ export type $AddressPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Address"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
-    orders: Prisma.$OrderPayload<ExtArgs>[]
+    inquiries: Prisma.$InquiryPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1156,7 +1158,7 @@ readonly fields: AddressFieldRefs;
 export interface Prisma__AddressClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  orders<T extends Prisma.Address$ordersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Address$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inquiries<T extends Prisma.Address$inquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Address$inquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1591,27 +1593,27 @@ export type AddressDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Address.orders
+ * Address.inquiries
  */
-export type Address$ordersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Address$inquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Order
+   * Select specific fields to fetch from the Inquiry
    */
-  select?: Prisma.OrderSelect<ExtArgs> | null
+  select?: Prisma.InquirySelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Order
+   * Omit specific fields from the Inquiry
    */
-  omit?: Prisma.OrderOmit<ExtArgs> | null
+  omit?: Prisma.InquiryOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.OrderInclude<ExtArgs> | null
-  where?: Prisma.OrderWhereInput
-  orderBy?: Prisma.OrderOrderByWithRelationInput | Prisma.OrderOrderByWithRelationInput[]
-  cursor?: Prisma.OrderWhereUniqueInput
+  include?: Prisma.InquiryInclude<ExtArgs> | null
+  where?: Prisma.InquiryWhereInput
+  orderBy?: Prisma.InquiryOrderByWithRelationInput | Prisma.InquiryOrderByWithRelationInput[]
+  cursor?: Prisma.InquiryWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.OrderScalarFieldEnum | Prisma.OrderScalarFieldEnum[]
+  distinct?: Prisma.InquiryScalarFieldEnum | Prisma.InquiryScalarFieldEnum[]
 }
 
 /**

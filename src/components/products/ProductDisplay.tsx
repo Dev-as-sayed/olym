@@ -392,7 +392,7 @@ const ProductDisplay = ({
                   {/* Product Name */}
                   <h3 className="font-semibold text-neutral-900 dark:text-white mb-2 line-clamp-1">
                     <Link
-                      href={`/products/${product.slug}`}
+                      href={`/shop/${product.slug}`}
                       className="hover:text-primary-600 transition-colors"
                     >
                       {product.name}
@@ -541,7 +541,7 @@ const ProductDisplay = ({
                 <div className="flex flex-col md:flex-row">
                   {/* Image */}
                   <div className="md:w-64 lg:w-80 relative aspect-square md:aspect-auto">
-                    <Link href={`/products/${product.slug}`}>
+                    <Link href={`/shop/${product.slug}`}>
                       {product.images?.[0]?.url ? (
                         <Image
                           fill
@@ -630,7 +630,7 @@ const ProductDisplay = ({
                         {/* Product Name */}
                         <h3 className="text-xl font-bold text-neutral-900 dark:text-white mb-3">
                           <Link
-                            href={`/products/${product.slug}`}
+                            href={`/shop/${product.slug}`}
                             className="hover:text-primary-600 transition-colors"
                           >
                             {product.name}
@@ -796,7 +796,7 @@ const ProductDisplay = ({
                               )}
                             </Button>
                             <Link
-                              href={`/products/${product.slug}`}
+                              href={`/shop/${product.slug}`}
                               className="flex-1"
                             >
                               <Button variant="outline" className="w-full">

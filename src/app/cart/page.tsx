@@ -1,20 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Trash2,
-  Plus,
-  Minus,
-  ShoppingBag,
-  ArrowLeft,
-  Tag,
-  Truck,
-  Shield,
-  RefreshCw,
-  Heart,
-} from "lucide-react";
+import { Trash2, Plus, Minus, ShoppingBag } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import {
   removeFromCart,
@@ -22,9 +11,6 @@ import {
   clearCart,
   addToWishlist,
   selectCartItemsCount,
-  selectCartSubtotal,
-  selectTotalDiscount,
-  selectTotalPrice,
 } from "@/store/slices/cartSlice";
 import Button from "@/components/ui/Button";
 import Badge from "@/components/ui/Badge";
@@ -35,25 +21,8 @@ const CartPage = () => {
   const dispatch = useAppDispatch();
   const cartItems = useAppSelector((state) => state.cart.cartItems);
   const cartCount = useAppSelector(selectCartItemsCount);
-  const subtotal = useAppSelector(selectCartSubtotal);
-  const totalDiscount = useAppSelector(selectTotalDiscount);
-  const totalPrice = useAppSelector(selectTotalPrice);
-  const shippingCost = useAppSelector((state) => state.cart.shippingCost);
-  const taxRate = useAppSelector((state) => state.cart.taxRate);
 
-  const [promoCode, setPromoCode] = useState("");
-  const [isApplyingPromo, setIsApplyingPromo] = useState(false);
   const [selectedItems, setSelectedItems] = useState<Set<string>>(new Set());
-
-  const taxAmount = subtotal * taxRate;
-
-  const estimatedDelivery = new Date(
-    Date.now() + 3 * 24 * 60 * 60 * 1000,
-  ).toLocaleDateString("en-US", {
-    weekday: "long",
-    month: "short",
-    day: "numeric",
-  });
 
   // Handle quantity updates with validation
   const handleQuantityUpdate = (itemId: string, newQuantity: number) => {
@@ -102,20 +71,11 @@ const CartPage = () => {
   };
 
   const router = useRouter();
-
-  const handleCheckout = () => {
-    localStorage.setItem("checkoutItems", JSON.stringify(cartItems));
-
-    router.push("/checkout");
+  const handleInquiry = () => {
+    router.push("/inquiry");
   };
 
   // Calculate selected items total
-  const selectedItemsTotal = cartItems
-    .filter((item) => selectedItems.has(item.id))
-    .reduce(
-      (sum, item) => sum + (item.discountedPrice || item.price) * item.quantity,
-      0,
-    );
 
   if (cartCount === 0) {
     return (
@@ -378,167 +338,18 @@ const CartPage = () => {
                 <Button>Continue Shopping</Button>
               </Link>
             </div>
-          </div>
+            <div className="mt-8 flex justify-between">
+              <Link href="/products">
+                <Button variant="secondary">Continue Shopping</Button>
+              </Link>
 
-          {/* Right Column - Order Summary */}
-          <div className="lg:w-1/3">
-            <div className="sticky top-8">
-              {/* Order Summary Card */}
-              <div className="bg-white rounded-xl border border-gray-200 p-6">
-                <h2 className="text-xl font-bold text-gray-900 mb-6">
-                  Order Summary
-                </h2>
-
-                {/* Pricing Breakdown */}
-                <div className="space-y-3 mb-6">
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Subtotal</span>
-                    <span className="font-medium">${subtotal.toFixed(2)}</span>
-                  </div>
-
-                  {totalDiscount > 0 && (
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Discount</span>
-                      <span className="font-medium text-green-600">
-                        -${totalDiscount.toFixed(2)}
-                      </span>
-                    </div>
-                  )}
-
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">Shipping</span>
-                    <span className="font-medium">
-                      {shippingCost === 0
-                        ? "Free"
-                        : `$${shippingCost.toFixed(2)}`}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between text-sm">
-                    <span className="text-gray-600">
-                      Tax ({Math.round(taxRate * 100)}%)
-                    </span>
-                    <span className="font-medium">${taxAmount.toFixed(2)}</span>
-                  </div>
-
-                  <div className="border-t border-gray-200 pt-3">
-                    <div className="flex justify-between text-lg font-bold">
-                      <span>Total</span>
-                      <span>${totalPrice.toFixed(2)}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Promo Code */}
-                <div className="mb-6">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">
-                    Promo Code
-                  </label>
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={promoCode}
-                      onChange={(e) => setPromoCode(e.target.value)}
-                      placeholder="Enter code"
-                      className="flex-1 border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
-                    />
-                    <Button
-                      variant="outline"
-                      onClick={() => setIsApplyingPromo(true)}
-                      disabled={!promoCode.trim() || isApplyingPromo}
-                    >
-                      {isApplyingPromo ? "Applying..." : "Apply"}
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Checkout Button */}
-                <Button size="lg" className="mb-4" onClick={handleCheckout}>
-                  Proceed to Checkout
-                </Button>
-
-                {/* Secure Checkout Badge */}
-                <div className="flex items-center justify-center gap-2 text-sm text-gray-500 mb-6">
-                  <Shield size={16} />
-                  <span>Secure checkout</span>
-                </div>
-
-                {/* Delivery Estimate */}
-                <div className="border-t border-gray-200 pt-6">
-                  <div className="flex items-start gap-3">
-                    <Truck className="text-gray-400 mt-1" size={18} />
-                    <div>
-                      <p className="font-medium text-gray-900">
-                        Estimated Delivery
-                      </p>
-                      <p className="text-sm text-gray-600">
-                        {estimatedDelivery}
-                      </p>
-                      <p className="text-xs text-gray-500 mt-1">
-                        Free shipping on orders over $100
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Return Policy */}
-                <div className="border-t border-gray-200 pt-6">
-                  <div className="flex items-start gap-3">
-                    <RefreshCw className="text-gray-400 mt-1" size={18} />
-                    <div>
-                      <p className="font-medium text-gray-900">Easy Returns</p>
-                      <p className="text-sm text-gray-600">
-                        30-day return policy
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Selected Items Summary */}
-                {selectedItems.size > 0 && (
-                  <div className="border-t border-gray-200 pt-6">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm font-medium text-gray-700">
-                        Selected items ({selectedItems.size})
-                      </span>
-                      <span className="font-bold">
-                        ${selectedItemsTotal.toFixed(2)}
-                      </span>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => {
-                        selectedItems.forEach((itemId) => {
-                          dispatch(removeFromCart(itemId));
-                        });
-                        setSelectedItems(new Set());
-                      }}
-                    >
-                      Remove Selected
-                    </Button>
-                  </div>
-                )}
-              </div>
-
-              {/* Trust Badges */}
-              <div className="mt-4 grid grid-cols-3 gap-2">
-                <div className="bg-white border border-gray-200 rounded-lg p-3 text-center">
-                  <div className="text-xs font-medium text-gray-900">
-                    Free Shipping
-                  </div>
-                </div>
-                <div className="bg-white border border-gray-200 rounded-lg p-3 text-center">
-                  <div className="text-xs font-medium text-gray-900">
-                    30-Day Returns
-                  </div>
-                </div>
-                <div className="bg-white border border-gray-200 rounded-lg p-3 text-center">
-                  <div className="text-xs font-medium text-gray-900">
-                    Secure Payment
-                  </div>
-                </div>
-              </div>
+              <Button
+                onClick={handleInquiry}
+                size="lg"
+                className="bg-black text-white hover:bg-gray-800"
+              >
+                Send Inquiry
+              </Button>
             </div>
           </div>
         </div>

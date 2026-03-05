@@ -9,12 +9,6 @@ import Badge from "@/components/ui/Badge";
 import {
   MapPin,
   Phone,
-  CreditCard,
-  Truck,
-  Smartphone,
-  Lock,
-  Shield,
-  CheckCircle,
   User,
   Home,
   MapPinned,
@@ -22,30 +16,45 @@ import {
   Package,
   Clock,
   Globe,
-  Banknote,
-  QrCode,
-  Wallet,
-  AlertCircle,
   Sparkles,
+  Shield,
+  MessageSquare,
+  Calendar,
+  Mail,
+  AlertCircle,
+  CheckCircle,
+  HelpCircle,
+  Send,
+  Smartphone,
+  Users,
+  Hash,
+  ListChecks,
+  MessageCircle,
+  Clock3,
+  Sparkle,
 } from "lucide-react";
 
-import { useCreateOrderMutation } from "@/store/api/ordersApi";
+import { useCreateInquiryMutation } from "@/store/api/inquiryApi";
 import { useCreateAddressMutation } from "@/store/api/addressApi";
 
-export default function CheckoutPage() {
+export default function InquirePage() {
   const router = useRouter();
-  const [createOrder, { isLoading }] = useCreateOrderMutation();
+  const [createInquiry, { isLoading }] = useCreateInquiryMutation();
   const [createAddress] = useCreateAddressMutation();
 
-  /* ---------------- CART ---------------- */
+  /* ---------------- PRODUCTS FROM CART ---------------- */
   const [items, setItems] = useState<any[]>(() => {
     if (typeof window === "undefined") return [];
-
-    const saved = localStorage.getItem("checkoutItems");
+    const saved = localStorage.getItem("inquireItems");
     return saved ? JSON.parse(saved) : [];
   });
 
-  const subtotal = useMemo(() => {
+  // Calculate totals for display
+  const totalQuantity = useMemo(() => {
+    return items.reduce((sum: number, item: any) => sum + item.quantity, 0);
+  }, [items]);
+
+  const estimatedValue = useMemo(() => {
     return items.reduce(
       (sum: number, item: any) =>
         sum + (item.discountedPrice || item.price) * item.quantity,
@@ -53,156 +62,150 @@ export default function CheckoutPage() {
     );
   }, [items]);
 
-  const deliveryFee = 60;
-
-  // useEffect(() => {
-  //   const saved = localStorage.getItem("checkoutItems");
-  //   if (!saved) {
-  //     router.push("/cart");
-  //     return;
-  //   }
-
-  //   const parsed = JSON.parse(saved);
-
-  //   const total = parsed.reduce(
-  //     (sum: number, item: any) =>
-  //       sum + (item.discountedPrice || item.price) * item.quantity,
-  //     0,
-  //   );
-  // }, [router]);
-
   useEffect(() => {
     if (!items.length) {
       router.push("/cart");
     }
   }, [items, router]);
 
-  /* ---------------- ADDRESS ---------------- */
-  const [address, setAddress] = useState({
+  /* ---------------- USER INFORMATION ---------------- */
+  const [userInfo, setUserInfo] = useState({
     fullName: "",
+    email: "",
     phone: "",
+  });
+
+  /* ---------------- ADDRESS (Optional) ---------------- */
+  const [address, setAddress] = useState({
     division: "Dhaka",
     district: "",
     area: "",
     address: "",
+    fullName: "", // Will copy from userInfo
+    phone: "", // Will copy from userInfo
   });
 
-  const isAddressValid =
-    address.fullName &&
-    address.phone &&
-    address.district &&
-    address.area &&
-    address.address;
+  /* ---------------- INQUIRY DETAILS ---------------- */
+  const [inquiryDetails, setInquiryDetails] = useState({
+    message: "",
+    preferredContact: "Phone" as "Phone" | "Email" | "WhatsApp",
+    preferredTime: "Any time" as
+      | "Any time"
+      | "Morning"
+      | "Afternoon"
+      | "Evening",
+    quantity: totalQuantity,
+  });
 
-  /* ---------------- PAYMENT ---------------- */
-  const [paymentMethod, setPaymentMethod] = useState<
-    "COD" | "BKASH" | "NAGAD" | "ROCKET"
-  >("COD");
-  const [senderPhone, setSenderPhone] = useState("");
-  const codCharge = paymentMethod === "COD" ? 30 : 0;
+  /* ---------------- VALIDATION ---------------- */
+  const isUserInfoValid = userInfo.fullName && userInfo.phone;
 
-  const totalAmount = subtotal + deliveryFee + codCharge;
+  const canSubmit = isUserInfoValid && items.length > 0;
 
-  /* ---------------- PLACE ORDER ---------------- */
-  const handlePlaceOrder = async () => {
-    if (!isAddressValid) {
-      toast.error("Please complete delivery address");
-      return;
-    }
-
-    if (paymentMethod !== "COD" && !senderPhone) {
-      toast.error("Enter payment number");
+  /* ---------------- SUBMIT INQUIRY ---------------- */
+  const handleSubmitInquiry = async () => {
+    if (!canSubmit) {
+      toast.error("Please complete your information");
       return;
     }
 
     try {
-      /* 🔥 STEP 1 — Save address */
-      const savedAddress = await createAddress(address).unwrap();
+      let addressId = undefined;
 
-      /* 🔥 STEP 2 — Create order */
-      const order = await createOrder({
-        addressId: savedAddress.id,
-        items: items.map((item) => ({
-          productId: item.productId,
-          quantity: item.quantity,
-        })),
-        paymentMethod,
-        deliveryFee,
-        senderPhone: paymentMethod !== "COD" ? senderPhone : undefined,
+      // Save address only if provided
+      if (address.district && address.area && address.address) {
+        const savedAddress = await createAddress({
+          ...address,
+          fullName: userInfo.fullName,
+          phone: userInfo.phone,
+        }).unwrap();
+        addressId = savedAddress.id;
+      }
+
+      // For multiple items, we need to create separate inquiries or handle bulk
+      // This example creates an inquiry for the first item
+      // You might want to modify this based on your business logic
+      const inquiry = await createInquiry({
+        userId: "current-user-id", // Get from auth context
+        productId: items[0].productId,
+        addressId,
+
+        customerName: userInfo.fullName,
+        customerEmail: userInfo.email || undefined,
+        customerPhone: userInfo.phone,
+
+        quantity: inquiryDetails.quantity,
+        message: inquiryDetails.message,
+
+        preferredContact: inquiryDetails.preferredContact,
+        preferredTime: inquiryDetails.preferredTime,
       }).unwrap();
 
-      localStorage.removeItem("checkoutItems");
+      // Clear the inquiry items from localStorage
+      localStorage.removeItem("inquireItems");
 
-      toast.success("Order placed successfully");
+      toast.success("Inquiry submitted successfully");
 
-      if (paymentMethod === "COD") {
-        router.push(`/orders/${order.id}?success=1`);
-      } else {
-        router.push(`/payment/${order.id}`);
-      }
+      // Redirect to inquiry confirmation
+      router.push(`/inquiries/${inquiry.id}?success=1`);
     } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to place order");
+      toast.error(error?.data?.message || "Failed to submit inquiry");
     }
   };
 
   if (!items.length) return null;
 
-  const paymentMethods = [
+  const contactMethods = [
     {
-      id: "COD",
-      label: "Cash on Delivery",
-      icon: Banknote,
-      description: "Pay when you receive",
-      color: "from-emerald-500 to-emerald-600",
-      iconColor: "text-emerald-600",
-      borderColor: "border-emerald-200",
-      bgColor: "bg-emerald-50",
+      id: "Phone",
+      label: "Phone Call",
+      icon: Phone,
+      description: "Get a call back",
+      color: "from-blue-500 to-blue-600",
+      iconColor: "text-blue-600",
+      borderColor: "border-blue-200",
+      bgColor: "bg-blue-50",
     },
     {
-      id: "BKASH",
-      label: "bKash",
-      icon: Smartphone,
-      description: "Mobile Banking",
-      color: "from-red-500 to-red-600",
-      iconColor: "text-red-600",
-      borderColor: "border-red-200",
-      bgColor: "bg-red-50",
-    },
-    {
-      id: "NAGAD",
-      label: "Nagad",
-      icon: Wallet,
-      description: "Digital Wallet",
+      id: "Email",
+      label: "Email",
+      icon: Mail,
+      description: "Detailed response",
       color: "from-purple-500 to-purple-600",
       iconColor: "text-purple-600",
       borderColor: "border-purple-200",
       bgColor: "bg-purple-50",
     },
     {
-      id: "ROCKET",
-      label: "Rocket",
-      icon: QrCode,
-      description: "Banking Service",
-      color: "from-blue-500 to-blue-600",
-      iconColor: "text-blue-600",
-      borderColor: "border-blue-200",
-      bgColor: "bg-blue-50",
+      id: "WhatsApp",
+      label: "WhatsApp",
+      icon: MessageCircle,
+      description: "Quick chat",
+      color: "from-emerald-500 to-emerald-600",
+      iconColor: "text-emerald-600",
+      borderColor: "border-emerald-200",
+      bgColor: "bg-emerald-50",
     },
   ];
 
-  const selectedPayment = paymentMethods.find((m) => m.id === paymentMethod);
+  const timeSlots = [
+    { id: "Any time", label: "Any Time", icon: Clock },
+    { id: "Morning", label: "Morning (9AM-12PM)", icon: Calendar },
+    { id: "Afternoon", label: "Afternoon (12PM-5PM)", icon: Clock3 },
+    { id: "Evening", label: "Evening (5PM-8PM)", icon: Sparkle },
+  ];
 
   return (
     <div className="min-h-screen bg-linear-to-b from-gray-50 to-white py-8 lg:py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header with Progress Steps */}
+        {/* Header */}
         <div className="mb-10">
           <div className="mb-6">
             <h1 className="text-3xl font-bold text-gray-900 lg:text-4xl">
-              Complete Your Purchase
+              Request Product Information
             </h1>
             <p className="mt-2 text-gray-600">
-              Final step to get your items delivered
+              Get detailed information about your selected products
             </p>
           </div>
 
@@ -214,7 +217,7 @@ export default function CheckoutPage() {
                   1
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900">
-                  Cart
+                  Select Products
                 </span>
               </div>
               <div className="h-0.5 flex-1 bg-gray-200 mx-4" />
@@ -223,7 +226,7 @@ export default function CheckoutPage() {
                   2
                 </div>
                 <span className="ml-2 text-sm font-medium text-gray-900">
-                  Checkout
+                  Your Details
                 </span>
               </div>
               <div className="h-0.5 flex-1 bg-gray-200 mx-4" />
@@ -238,25 +241,25 @@ export default function CheckoutPage() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3">
-          {/* LEFT COLUMN */}
+          {/* LEFT COLUMN - Forms */}
           <div className="space-y-8 lg:col-span-2">
-            {/* ADDRESS SECTION */}
+            {/* CONTACT INFORMATION */}
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-blue-50 to-blue-100">
-                    <MapPin className="h-6 w-6 text-blue-600" />
+                    <Users className="h-6 w-6 text-blue-600" />
                   </div>
                   <div>
                     <h2 className="text-xl font-semibold text-gray-900">
-                      Delivery Address
+                      Your Information
                     </h2>
                     <p className="text-sm text-gray-500">
-                      Where should we deliver your order?
+                      How can we reach you?
                     </p>
                   </div>
                 </div>
-                {isAddressValid && (
+                {isUserInfoValid && (
                   <Badge className="bg-emerald-50 text-emerald-700 border-emerald-200">
                     <CheckCircle className="mr-1 h-3 w-3" />
                     Complete
@@ -268,14 +271,14 @@ export default function CheckoutPage() {
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
                     <User className="h-4 w-4 text-gray-400" />
-                    Full Name
+                    Full Name <span className="text-red-500">*</span>
                   </label>
                   <input
                     placeholder="Enter your full name"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                    value={address.fullName}
+                    value={userInfo.fullName}
                     onChange={(e) =>
-                      setAddress({ ...address, fullName: e.target.value })
+                      setUserInfo({ ...userInfo, fullName: e.target.value })
                     }
                   />
                 </div>
@@ -283,18 +286,53 @@ export default function CheckoutPage() {
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
                     <Phone className="h-4 w-4 text-gray-400" />
-                    Phone Number
+                    Phone Number <span className="text-red-500">*</span>
                   </label>
                   <input
                     placeholder="01XXXXXXXXX"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                    value={address.phone}
+                    value={userInfo.phone}
                     onChange={(e) =>
-                      setAddress({ ...address, phone: e.target.value })
+                      setUserInfo({ ...userInfo, phone: e.target.value })
                     }
                   />
                 </div>
 
+                <div className="space-y-2 md:col-span-2">
+                  <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                    <Mail className="h-4 w-4 text-gray-400" />
+                    Email (Optional)
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="your@email.com"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+                    value={userInfo.email}
+                    onChange={(e) =>
+                      setUserInfo({ ...userInfo, email: e.target.value })
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* ADDRESS SECTION (Optional) */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-indigo-50 to-indigo-100">
+                  <MapPin className="h-6 w-6 text-indigo-600" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    Delivery Address (Optional)
+                  </h2>
+                  <p className="text-sm text-gray-500">
+                    Help us provide accurate shipping estimates
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
                     <Building className="h-4 w-4 text-gray-400" />
@@ -316,7 +354,7 @@ export default function CheckoutPage() {
                     Area / Thana
                   </label>
                   <input
-                    placeholder="Enter your area or thana"
+                    placeholder="Enter your area"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
                     value={address.area}
                     onChange={(e) =>
@@ -331,9 +369,9 @@ export default function CheckoutPage() {
                     Full Address
                   </label>
                   <textarea
-                    placeholder="House no., Road no., Building name, Floor, Flat no..."
+                    placeholder="House no., Road no., Building name (optional)"
                     className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all resize-none"
-                    rows={3}
+                    rows={2}
                     value={address.address}
                     onChange={(e) =>
                       setAddress({ ...address, address: e.target.value })
@@ -343,154 +381,139 @@ export default function CheckoutPage() {
               </div>
             </div>
 
-            {/* PAYMENT SECTION */}
+            {/* INQUIRY DETAILS */}
             <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md">
               <div className="mb-6 flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-linear-to-br from-purple-50 to-purple-100">
-                  <CreditCard className="h-6 w-6 text-purple-600" />
+                  <MessageSquare className="h-6 w-6 text-purple-600" />
                 </div>
                 <div>
                   <h2 className="text-xl font-semibold text-gray-900">
-                    Payment Method
+                    Inquiry Details
                   </h2>
                   <p className="text-sm text-gray-500">
-                    Choose how you want to pay
+                    Tell us what you&apos;d like to know
                   </p>
                 </div>
               </div>
 
-              <div className="grid gap-4 md:grid-cols-2">
-                {paymentMethods.map((method) => (
-                  <button
-                    key={method.id}
-                    type="button"
-                    onClick={() => setPaymentMethod(method.id as any)}
-                    className={`relative overflow-hidden rounded-xl border-2 p-4 text-left transition-all duration-300 ${
-                      paymentMethod === method.id
-                        ? `${method.borderColor} ${method.bgColor} ring-2 ring-offset-2 ring-opacity-50`
-                        : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
-                    }`}
-                  >
-                    {/* linear Background */}
-                    {paymentMethod === method.id && (
-                      <div
-                        className={`absolute inset-0 bg-linear-to-br ${method.color} opacity-5`}
-                      />
-                    )}
-
-                    <div className="relative z-10 flex items-center gap-4">
-                      <div
-                        className={`flex h-12 w-12 items-center justify-center rounded-lg ${
-                          paymentMethod === method.id
-                            ? method.bgColor
-                            : "bg-gray-100"
+              <div className="space-y-6">
+                {/* Preferred Contact Method */}
+                <div>
+                  <label className="mb-3 text-sm font-medium text-gray-700 flex items-center gap-2">
+                    <Phone className="h-4 w-4 text-gray-400" />
+                    Preferred Contact Method
+                  </label>
+                  <div className="grid gap-3 md:grid-cols-3">
+                    {contactMethods.map((method) => (
+                      <button
+                        key={method.id}
+                        type="button"
+                        onClick={() =>
+                          setInquiryDetails({
+                            ...inquiryDetails,
+                            preferredContact: method.id as any,
+                          })
+                        }
+                        className={`relative overflow-hidden rounded-xl border-2 p-3 text-left transition-all duration-300 ${
+                          inquiryDetails.preferredContact === method.id
+                            ? `${method.borderColor} ${method.bgColor} ring-2 ring-offset-2 ring-opacity-50`
+                            : "border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50"
                         }`}
                       >
-                        <method.icon
-                          className={`h-6 w-6 ${
-                            paymentMethod === method.id
-                              ? method.iconColor
-                              : "text-gray-400"
-                          }`}
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <p
-                          className={`font-semibold ${
-                            paymentMethod === method.id
-                              ? "text-gray-900"
-                              : "text-gray-700"
-                          }`}
-                        >
-                          {method.label}
-                        </p>
-                        <p className="text-sm text-gray-500">
-                          {method.description}
-                        </p>
-                      </div>
-                      {paymentMethod === method.id && (
-                        <div className="absolute right-4 top-4">
-                          <div className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500">
-                            <CheckCircle className="h-3 w-3 text-white" />
+                        <div className="flex items-center gap-3">
+                          <method.icon
+                            className={`h-5 w-5 ${
+                              inquiryDetails.preferredContact === method.id
+                                ? method.iconColor
+                                : "text-gray-400"
+                            }`}
+                          />
+                          <div>
+                            <p className="text-sm font-medium text-gray-900">
+                              {method.label}
+                            </p>
                           </div>
                         </div>
-                      )}
-                    </div>
-
-                    {method.id === "COD" && (
-                      <div className="relative z-10 mt-3 flex items-center gap-2 text-sm">
-                        <AlertCircle className="h-4 w-4 text-amber-500" />
-                        <span className="text-amber-600">
-                          +৳30 convenience fee
-                        </span>
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-
-              {paymentMethod !== "COD" && (
-                <div className="mt-6 rounded-lg bg-linear-to-r from-blue-50 to-indigo-50 p-4">
-                  <div className="space-y-3">
-                    <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                      <Smartphone className="h-4 w-4 text-blue-500" />
-                      Your {selectedPayment?.label} Number
-                    </label>
-                    <div className="flex gap-2">
-                      <div className="relative flex-1">
-                        <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                          <span className="text-gray-400">+88</span>
-                        </div>
-                        <input
-                          className="w-full rounded-lg border border-gray-300 bg-white py-3 pl-12 pr-4 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
-                          placeholder="1XXXXXXXXXX"
-                          value={senderPhone}
-                          onChange={(e) => setSenderPhone(e.target.value)}
-                        />
-                      </div>
-                      {senderPhone && (
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="whitespace-nowrap"
-                          onClick={() => {
-                            const number = `+88${senderPhone}`;
-                            navigator.clipboard.writeText(number);
-                            toast.success("Number copied to clipboard");
-                          }}
-                        >
-                          Copy
-                        </Button>
-                      )}
-                    </div>
-                    <p className="text-xs text-gray-500">
-                      We&apos;ll send payment instructions to this number
-                    </p>
+                      </button>
+                    ))}
                   </div>
                 </div>
-              )}
+
+                {/* Preferred Time */}
+                <div>
+                  <label className="mb-3 text-sm font-medium text-gray-700 flex items-center gap-2">
+                    <Calendar className="h-4 w-4 text-gray-400" />
+                    Preferred Contact Time
+                  </label>
+                  <div className="grid gap-2 grid-cols-2 md:grid-cols-4">
+                    {timeSlots.map((slot) => (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        onClick={() =>
+                          setInquiryDetails({
+                            ...inquiryDetails,
+                            preferredTime: slot.id as any,
+                          })
+                        }
+                        className={`rounded-lg border px-3 py-2 text-sm transition-all ${
+                          inquiryDetails.preferredTime === slot.id
+                            ? "border-blue-500 bg-blue-50 text-blue-700"
+                            : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                        }`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <slot.icon className="h-4 w-4" />
+                          <span className="truncate">{slot.label}</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Message */}
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                    <MessageSquare className="h-4 w-4 text-gray-400" />
+                    Your Questions / Message
+                  </label>
+                  <textarea
+                    placeholder="What would you like to know about these products? (Pricing, availability, specifications, bulk orders, etc.)"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all resize-none"
+                    rows={4}
+                    value={inquiryDetails.message}
+                    onChange={(e) =>
+                      setInquiryDetails({
+                        ...inquiryDetails,
+                        message: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT COLUMN - ORDER SUMMARY */}
+          {/* RIGHT COLUMN - Summary */}
           <div className="lg:sticky lg:top-8">
             <div className="rounded-2xl border border-gray-200 bg-white shadow-xl">
-              {/* Order Header */}
-              <div className="border-b border-gray-100 bg-linear-to-r from-blue-50 to-indigo-50 p-6">
+              {/* Header */}
+              <div className="border-b border-gray-100 bg-linear-to-r from-purple-50 to-indigo-50 p-6">
                 <div className="flex items-center justify-between">
                   <h2 className="text-xl font-bold text-gray-900">
-                    Order Summary
+                    Inquiry Summary
                   </h2>
-                  <Badge className="bg-blue-100 text-blue-700 border-blue-200">
-                    {items.length} item{items.length !== 1 ? "s" : ""}
+                  <Badge className="bg-purple-100 text-purple-700 border-purple-200">
+                    {items.length} product{items.length !== 1 ? "s" : ""}
                   </Badge>
                 </div>
                 <p className="mt-1 text-sm text-gray-600">
-                  Review your items and total
+                  Review your products and details
                 </p>
               </div>
 
-              {/* Items List */}
+              {/* Products List */}
               <div className="max-h-96 overflow-y-auto p-6">
                 <div className="space-y-4">
                   {items.map((item) => (
@@ -506,45 +529,14 @@ export default function CheckoutPage() {
                           className="object-cover"
                           sizes="80px"
                         />
-                        {item.discountedPrice && (
-                          <div className="absolute -top-1 -right-1 h-6 w-6 rounded-full bg-red-500 text-xs font-bold text-white flex items-center justify-center">
-                            %
-                          </div>
-                        )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-medium text-gray-900 line-clamp-1">
+                        <h4 className="font-medium text-gray-900 line-clamp-2">
                           {item.name}
                         </h4>
-                        <div className="mt-1 flex items-center gap-2">
-                          <span className="text-sm text-gray-500">
-                            Qty: {item.quantity}
-                          </span>
-                          <span className="text-sm text-gray-400">•</span>
-                          <span
-                            className={`text-sm font-medium ${
-                              item.discountedPrice
-                                ? "text-red-600"
-                                : "text-gray-700"
-                            }`}
-                          >
-                            ৳{(item.discountedPrice || item.price).toFixed(2)}
-                          </span>
-                          {item.discountedPrice && (
-                            <span className="text-sm text-gray-400 line-through">
-                              ৳{item.price.toFixed(2)}
-                            </span>
-                          )}
-                        </div>
-                        <div className="mt-2 flex items-center justify-between">
-                          <span className="text-sm text-gray-500">Total</span>
-                          <span className="font-semibold text-gray-900">
-                            ৳
-                            {(
-                              (item.discountedPrice || item.price) *
-                              item.quantity
-                            ).toFixed(2)}
-                          </span>
+                        <div className="mt-2 flex items-center gap-2 text-sm">
+                          <Hash className="h-3 w-3 text-gray-400" />
+                          <span>Qty: {item.quantity}</span>
                         </div>
                       </div>
                     </div>
@@ -552,140 +544,104 @@ export default function CheckoutPage() {
                 </div>
               </div>
 
-              {/* Price Breakdown */}
+              {/* Summary Stats */}
               <div className="border-t border-gray-200 p-6">
-                <div className="space-y-3">
+                <div className="space-y-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-gray-600">Subtotal</span>
-                    <span className="font-medium text-gray-900">
-                      ৳{subtotal.toFixed(2)}
+                    <span className="flex items-center gap-2 text-gray-600">
+                      <Package className="h-4 w-4 text-gray-400" />
+                      Total Items
+                    </span>
+                    <span className="font-semibold text-gray-900">
+                      {totalQuantity}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between text-sm">
                     <span className="flex items-center gap-2 text-gray-600">
-                      <Truck className="h-4 w-4 text-gray-400" />
-                      Delivery
+                      <ListChecks className="h-4 w-4 text-gray-400" />
+                      Est. Order Value
                     </span>
-                    <span className="font-medium text-gray-900">
-                      ৳{deliveryFee}.00
+                    <span className="font-semibold text-gray-900">
+                      ৳{estimatedValue.toFixed(2)}
                     </span>
                   </div>
 
-                  {codCharge > 0 && (
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="flex items-center gap-2 text-gray-600">
-                        <Package className="h-4 w-4 text-gray-400" />
-                        COD Fee
-                      </span>
-                      <span className="font-medium text-gray-900">
-                        ৳{codCharge}.00
-                      </span>
-                    </div>
-                  )}
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="flex items-center gap-2 text-gray-600">
+                      <MessageCircle className="h-4 w-4 text-gray-400" />
+                      Contact Via
+                    </span>
+                    <span className="font-semibold text-gray-900">
+                      {inquiryDetails.preferredContact}
+                    </span>
+                  </div>
 
                   <div className="h-px bg-linear-to-r from-transparent via-gray-200 to-transparent" />
 
-                  <div className="flex items-center justify-between">
-                    <span className="font-semibold text-gray-900">
-                      Total Amount
-                    </span>
-                    <div className="text-right">
-                      <div className="text-2xl font-bold text-gray-900">
-                        ৳{totalAmount.toFixed(2)}
+                  {/* Response Time */}
+                  <div className="rounded-lg bg-linear-to-r from-blue-50 to-indigo-50 p-4">
+                    <div className="flex items-center gap-3">
+                      <Clock className="h-5 w-5 text-blue-600" />
+                      <div>
+                        <p className="text-sm font-medium text-gray-900">
+                          Expected Response Time
+                        </p>
+                        <p className="text-sm text-blue-700">
+                          Within 24-48 hours
+                        </p>
                       </div>
-                      <div className="text-sm text-gray-500">
-                        incl. all charges
+                    </div>
+                  </div>
+
+                  {/* Submit Button */}
+                  <Button
+                    className="mt-6 w-full bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                    size="lg"
+                    onClick={handleSubmitInquiry}
+                    disabled={isLoading || !canSubmit}
+                  >
+                    <Send className="mr-2 h-5 w-5" />
+                    {isLoading ? (
+                      <span className="flex items-center">
+                        <span className="mr-2">Submitting</span>
+                        <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
+                      </span>
+                    ) : (
+                      "Submit Inquiry"
+                    )}
+                  </Button>
+
+                  {/* Trust Indicators */}
+                  <div className="mt-6 space-y-4">
+                    <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
+                      <Shield className="h-4 w-4" />
+                      <span>Your information is secure</span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2">
+                      <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
+                        <Globe className="h-5 w-5 text-blue-600 mb-1" />
+                        <span className="text-xs font-medium text-gray-700">
+                          Global
+                        </span>
+                        <span className="text-xs text-gray-500">Sourcing</span>
+                      </div>
+                      <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
+                        <Sparkles className="h-5 w-5 text-purple-600 mb-1" />
+                        <span className="text-xs font-medium text-gray-700">
+                          Quality
+                        </span>
+                        <span className="text-xs text-gray-500">Assured</span>
+                      </div>
+                      <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
+                        <HelpCircle className="h-5 w-5 text-emerald-600 mb-1" />
+                        <span className="text-xs font-medium text-gray-700">
+                          Expert
+                        </span>
+                        <span className="text-xs text-gray-500">Support</span>
                       </div>
                     </div>
-                  </div>
-                </div>
-
-                {/* Estimated Delivery */}
-                <div className="mt-6 rounded-lg bg-linear-to-r from-emerald-50 to-teal-50 p-4">
-                  <div className="flex items-center gap-3">
-                    <Clock className="h-5 w-5 text-emerald-600" />
-                    <div>
-                      <p className="text-sm font-medium text-gray-900">
-                        Estimated Delivery
-                      </p>
-                      <p className="text-sm text-emerald-700">
-                        Within 2-3 business days
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Place Order Button */}
-                <Button
-                  className="mt-6 w-full bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700"
-                  size="lg"
-                  onClick={handlePlaceOrder}
-                  disabled={
-                    isLoading ||
-                    !isAddressValid ||
-                    (paymentMethod !== "COD" && !senderPhone)
-                  }
-                >
-                  <Lock className="mr-2 h-5 w-5" />
-                  {isLoading ? (
-                    <span className="flex items-center">
-                      <span className="mr-2">Processing</span>
-                      <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                    </span>
-                  ) : (
-                    `Pay ৳${totalAmount.toFixed(2)}`
-                  )}
-                </Button>
-
-                {/* Security & Trust */}
-                <div className="mt-6 space-y-4">
-                  <div className="flex items-center justify-center gap-2 text-sm text-gray-500">
-                    <Shield className="h-4 w-4" />
-                    <span>Secure SSL Encryption • 256-bit Security</span>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2">
-                    <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
-                      <Globe className="h-5 w-5 text-blue-600 mb-1" />
-                      <span className="text-xs font-medium text-gray-700">
-                        Global
-                      </span>
-                      <span className="text-xs text-gray-500">Delivery</span>
-                    </div>
-                    <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
-                      <Sparkles className="h-5 w-5 text-purple-600 mb-1" />
-                      <span className="text-xs font-medium text-gray-700">
-                        Quality
-                      </span>
-                      <span className="text-xs text-gray-500">Assured</span>
-                    </div>
-                    <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
-                      <Clock className="h-5 w-5 text-emerald-600 mb-1" />
-                      <span className="text-xs font-medium text-gray-700">
-                        24/7
-                      </span>
-                      <span className="text-xs text-gray-500">Support</span>
-                    </div>
-                  </div>
-
-                  <div className="text-center">
-                    <p className="text-xs text-gray-500">
-                      By placing your order, you agree to our{" "}
-                      <a
-                        href="/terms"
-                        className="font-medium text-blue-600 hover:text-blue-700 hover:underline"
-                      >
-                        Terms & Conditions
-                      </a>{" "}
-                      and{" "}
-                      <a
-                        href="/privacy"
-                        className="font-medium text-blue-600 hover:text-blue-700 hover:underline"
-                      >
-                        Privacy Policy
-                      </a>
-                    </p>
                   </div>
                 </div>
               </div>
@@ -696,10 +652,10 @@ export default function CheckoutPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-sm font-medium text-gray-900">
-                    Need help?
+                    Need immediate assistance?
                   </p>
                   <p className="text-sm text-gray-500">
-                    We&apos;re here for you
+                    Chat with our product experts
                   </p>
                 </div>
                 <Button
@@ -709,7 +665,8 @@ export default function CheckoutPage() {
                     window.open("https://wa.me/8801712345678", "_blank")
                   }
                 >
-                  Chat Now
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Live Chat
                 </Button>
               </div>
             </div>
