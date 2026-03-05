@@ -20,29 +20,17 @@ export type InquiryModel = runtime.Types.Result.DefaultSelection<Prisma.$Inquiry
 
 export type AggregateInquiry = {
   _count: InquiryCountAggregateOutputType | null
-  _avg: InquiryAvgAggregateOutputType | null
-  _sum: InquirySumAggregateOutputType | null
   _min: InquiryMinAggregateOutputType | null
   _max: InquiryMaxAggregateOutputType | null
-}
-
-export type InquiryAvgAggregateOutputType = {
-  quantity: number | null
-}
-
-export type InquirySumAggregateOutputType = {
-  quantity: number | null
 }
 
 export type InquiryMinAggregateOutputType = {
   id: string | null
   userId: string | null
   addressId: string | null
-  productId: string | null
   customerName: string | null
   customerEmail: string | null
   customerPhone: string | null
-  quantity: number | null
   message: string | null
   preferredContact: string | null
   preferredTime: string | null
@@ -60,11 +48,9 @@ export type InquiryMaxAggregateOutputType = {
   id: string | null
   userId: string | null
   addressId: string | null
-  productId: string | null
   customerName: string | null
   customerEmail: string | null
   customerPhone: string | null
-  quantity: number | null
   message: string | null
   preferredContact: string | null
   preferredTime: string | null
@@ -82,11 +68,9 @@ export type InquiryCountAggregateOutputType = {
   id: number
   userId: number
   addressId: number
-  productId: number
   customerName: number
   customerEmail: number
   customerPhone: number
-  quantity: number
   message: number
   preferredContact: number
   preferredTime: number
@@ -102,23 +86,13 @@ export type InquiryCountAggregateOutputType = {
 }
 
 
-export type InquiryAvgAggregateInputType = {
-  quantity?: true
-}
-
-export type InquirySumAggregateInputType = {
-  quantity?: true
-}
-
 export type InquiryMinAggregateInputType = {
   id?: true
   userId?: true
   addressId?: true
-  productId?: true
   customerName?: true
   customerEmail?: true
   customerPhone?: true
-  quantity?: true
   message?: true
   preferredContact?: true
   preferredTime?: true
@@ -136,11 +110,9 @@ export type InquiryMaxAggregateInputType = {
   id?: true
   userId?: true
   addressId?: true
-  productId?: true
   customerName?: true
   customerEmail?: true
   customerPhone?: true
-  quantity?: true
   message?: true
   preferredContact?: true
   preferredTime?: true
@@ -158,11 +130,9 @@ export type InquiryCountAggregateInputType = {
   id?: true
   userId?: true
   addressId?: true
-  productId?: true
   customerName?: true
   customerEmail?: true
   customerPhone?: true
-  quantity?: true
   message?: true
   preferredContact?: true
   preferredTime?: true
@@ -215,18 +185,6 @@ export type InquiryAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: InquiryAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: InquirySumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: InquiryMinAggregateInputType
@@ -257,8 +215,6 @@ export type InquiryGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: InquiryCountAggregateInputType | true
-  _avg?: InquiryAvgAggregateInputType
-  _sum?: InquirySumAggregateInputType
   _min?: InquiryMinAggregateInputType
   _max?: InquiryMaxAggregateInputType
 }
@@ -267,11 +223,9 @@ export type InquiryGroupByOutputType = {
   id: string
   userId: string
   addressId: string | null
-  productId: string
   customerName: string
   customerEmail: string | null
   customerPhone: string
-  quantity: number
   message: string | null
   preferredContact: string | null
   preferredTime: string | null
@@ -284,8 +238,6 @@ export type InquiryGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: InquiryCountAggregateOutputType | null
-  _avg: InquiryAvgAggregateOutputType | null
-  _sum: InquirySumAggregateOutputType | null
   _min: InquiryMinAggregateOutputType | null
   _max: InquiryMaxAggregateOutputType | null
 }
@@ -312,11 +264,9 @@ export type InquiryWhereInput = {
   id?: Prisma.StringFilter<"Inquiry"> | string
   userId?: Prisma.StringFilter<"Inquiry"> | string
   addressId?: Prisma.StringNullableFilter<"Inquiry"> | string | null
-  productId?: Prisma.StringFilter<"Inquiry"> | string
   customerName?: Prisma.StringFilter<"Inquiry"> | string
   customerEmail?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   customerPhone?: Prisma.StringFilter<"Inquiry"> | string
-  quantity?: Prisma.IntFilter<"Inquiry"> | number
   message?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   preferredContact?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   preferredTime?: Prisma.StringNullableFilter<"Inquiry"> | string | null
@@ -330,18 +280,16 @@ export type InquiryWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"Inquiry"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   address?: Prisma.XOR<Prisma.AddressNullableScalarRelationFilter, Prisma.AddressWhereInput> | null
-  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  items?: Prisma.InquiryItemListRelationFilter
 }
 
 export type InquiryOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   addressId?: Prisma.SortOrderInput | Prisma.SortOrder
-  productId?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredContact?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredTime?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -355,7 +303,7 @@ export type InquiryOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   address?: Prisma.AddressOrderByWithRelationInput
-  product?: Prisma.ProductOrderByWithRelationInput
+  items?: Prisma.InquiryItemOrderByRelationAggregateInput
 }
 
 export type InquiryWhereUniqueInput = Prisma.AtLeast<{
@@ -365,11 +313,9 @@ export type InquiryWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InquiryWhereInput | Prisma.InquiryWhereInput[]
   userId?: Prisma.StringFilter<"Inquiry"> | string
   addressId?: Prisma.StringNullableFilter<"Inquiry"> | string | null
-  productId?: Prisma.StringFilter<"Inquiry"> | string
   customerName?: Prisma.StringFilter<"Inquiry"> | string
   customerEmail?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   customerPhone?: Prisma.StringFilter<"Inquiry"> | string
-  quantity?: Prisma.IntFilter<"Inquiry"> | number
   message?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   preferredContact?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   preferredTime?: Prisma.StringNullableFilter<"Inquiry"> | string | null
@@ -383,18 +329,16 @@ export type InquiryWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"Inquiry"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   address?: Prisma.XOR<Prisma.AddressNullableScalarRelationFilter, Prisma.AddressWhereInput> | null
-  product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  items?: Prisma.InquiryItemListRelationFilter
 }, "id">
 
 export type InquiryOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   addressId?: Prisma.SortOrderInput | Prisma.SortOrder
-  productId?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerEmail?: Prisma.SortOrderInput | Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredContact?: Prisma.SortOrderInput | Prisma.SortOrder
   preferredTime?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -407,10 +351,8 @@ export type InquiryOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.InquiryCountOrderByAggregateInput
-  _avg?: Prisma.InquiryAvgOrderByAggregateInput
   _max?: Prisma.InquiryMaxOrderByAggregateInput
   _min?: Prisma.InquiryMinOrderByAggregateInput
-  _sum?: Prisma.InquirySumOrderByAggregateInput
 }
 
 export type InquiryScalarWhereWithAggregatesInput = {
@@ -420,11 +362,9 @@ export type InquiryScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
   addressId?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
-  productId?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
   customerName?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
   customerEmail?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
   customerPhone?: Prisma.StringWithAggregatesFilter<"Inquiry"> | string
-  quantity?: Prisma.IntWithAggregatesFilter<"Inquiry"> | number
   message?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
   preferredContact?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
   preferredTime?: Prisma.StringNullableWithAggregatesFilter<"Inquiry"> | string | null
@@ -443,7 +383,6 @@ export type InquiryCreateInput = {
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -457,18 +396,16 @@ export type InquiryCreateInput = {
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutInquiriesInput
   address?: Prisma.AddressCreateNestedOneWithoutInquiriesInput
-  product: Prisma.ProductCreateNestedOneWithoutInquiriesInput
+  items?: Prisma.InquiryItemCreateNestedManyWithoutInquiryInput
 }
 
 export type InquiryUncheckedCreateInput = {
   id?: string
   userId: string
   addressId?: string | null
-  productId: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -480,6 +417,7 @@ export type InquiryUncheckedCreateInput = {
   nextFollowUp?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  items?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutInquiryInput
 }
 
 export type InquiryUpdateInput = {
@@ -487,7 +425,6 @@ export type InquiryUpdateInput = {
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -501,18 +438,16 @@ export type InquiryUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutInquiriesNestedInput
   address?: Prisma.AddressUpdateOneWithoutInquiriesNestedInput
-  product?: Prisma.ProductUpdateOneRequiredWithoutInquiriesNestedInput
+  items?: Prisma.InquiryItemUpdateManyWithoutInquiryNestedInput
 }
 
 export type InquiryUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -524,17 +459,16 @@ export type InquiryUncheckedUpdateInput = {
   nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.InquiryItemUncheckedUpdateManyWithoutInquiryNestedInput
 }
 
 export type InquiryCreateManyInput = {
   id?: string
   userId: string
   addressId?: string | null
-  productId: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -553,7 +487,6 @@ export type InquiryUpdateManyMutationInput = {
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -571,11 +504,9 @@ export type InquiryUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -603,11 +534,9 @@ export type InquiryCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   addressId?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerEmail?: Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   message?: Prisma.SortOrder
   preferredContact?: Prisma.SortOrder
   preferredTime?: Prisma.SortOrder
@@ -621,19 +550,13 @@ export type InquiryCountOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type InquiryAvgOrderByAggregateInput = {
-  quantity?: Prisma.SortOrder
-}
-
 export type InquiryMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   addressId?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerEmail?: Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   message?: Prisma.SortOrder
   preferredContact?: Prisma.SortOrder
   preferredTime?: Prisma.SortOrder
@@ -651,11 +574,9 @@ export type InquiryMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   addressId?: Prisma.SortOrder
-  productId?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerEmail?: Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
-  quantity?: Prisma.SortOrder
   message?: Prisma.SortOrder
   preferredContact?: Prisma.SortOrder
   preferredTime?: Prisma.SortOrder
@@ -669,8 +590,9 @@ export type InquiryMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type InquirySumOrderByAggregateInput = {
-  quantity?: Prisma.SortOrder
+export type InquiryScalarRelationFilter = {
+  is?: Prisma.InquiryWhereInput
+  isNot?: Prisma.InquiryWhereInput
 }
 
 export type InquiryCreateNestedManyWithoutUserInput = {
@@ -757,48 +679,6 @@ export type InquiryUncheckedUpdateManyWithoutAddressNestedInput = {
   deleteMany?: Prisma.InquiryScalarWhereInput | Prisma.InquiryScalarWhereInput[]
 }
 
-export type InquiryCreateNestedManyWithoutProductInput = {
-  create?: Prisma.XOR<Prisma.InquiryCreateWithoutProductInput, Prisma.InquiryUncheckedCreateWithoutProductInput> | Prisma.InquiryCreateWithoutProductInput[] | Prisma.InquiryUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.InquiryCreateOrConnectWithoutProductInput | Prisma.InquiryCreateOrConnectWithoutProductInput[]
-  createMany?: Prisma.InquiryCreateManyProductInputEnvelope
-  connect?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-}
-
-export type InquiryUncheckedCreateNestedManyWithoutProductInput = {
-  create?: Prisma.XOR<Prisma.InquiryCreateWithoutProductInput, Prisma.InquiryUncheckedCreateWithoutProductInput> | Prisma.InquiryCreateWithoutProductInput[] | Prisma.InquiryUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.InquiryCreateOrConnectWithoutProductInput | Prisma.InquiryCreateOrConnectWithoutProductInput[]
-  createMany?: Prisma.InquiryCreateManyProductInputEnvelope
-  connect?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-}
-
-export type InquiryUpdateManyWithoutProductNestedInput = {
-  create?: Prisma.XOR<Prisma.InquiryCreateWithoutProductInput, Prisma.InquiryUncheckedCreateWithoutProductInput> | Prisma.InquiryCreateWithoutProductInput[] | Prisma.InquiryUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.InquiryCreateOrConnectWithoutProductInput | Prisma.InquiryCreateOrConnectWithoutProductInput[]
-  upsert?: Prisma.InquiryUpsertWithWhereUniqueWithoutProductInput | Prisma.InquiryUpsertWithWhereUniqueWithoutProductInput[]
-  createMany?: Prisma.InquiryCreateManyProductInputEnvelope
-  set?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  disconnect?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  delete?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  connect?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  update?: Prisma.InquiryUpdateWithWhereUniqueWithoutProductInput | Prisma.InquiryUpdateWithWhereUniqueWithoutProductInput[]
-  updateMany?: Prisma.InquiryUpdateManyWithWhereWithoutProductInput | Prisma.InquiryUpdateManyWithWhereWithoutProductInput[]
-  deleteMany?: Prisma.InquiryScalarWhereInput | Prisma.InquiryScalarWhereInput[]
-}
-
-export type InquiryUncheckedUpdateManyWithoutProductNestedInput = {
-  create?: Prisma.XOR<Prisma.InquiryCreateWithoutProductInput, Prisma.InquiryUncheckedCreateWithoutProductInput> | Prisma.InquiryCreateWithoutProductInput[] | Prisma.InquiryUncheckedCreateWithoutProductInput[]
-  connectOrCreate?: Prisma.InquiryCreateOrConnectWithoutProductInput | Prisma.InquiryCreateOrConnectWithoutProductInput[]
-  upsert?: Prisma.InquiryUpsertWithWhereUniqueWithoutProductInput | Prisma.InquiryUpsertWithWhereUniqueWithoutProductInput[]
-  createMany?: Prisma.InquiryCreateManyProductInputEnvelope
-  set?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  disconnect?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  delete?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  connect?: Prisma.InquiryWhereUniqueInput | Prisma.InquiryWhereUniqueInput[]
-  update?: Prisma.InquiryUpdateWithWhereUniqueWithoutProductInput | Prisma.InquiryUpdateWithWhereUniqueWithoutProductInput[]
-  updateMany?: Prisma.InquiryUpdateManyWithWhereWithoutProductInput | Prisma.InquiryUpdateManyWithWhereWithoutProductInput[]
-  deleteMany?: Prisma.InquiryScalarWhereInput | Prisma.InquiryScalarWhereInput[]
-}
-
 export type EnumInquiryStatusFieldUpdateOperationsInput = {
   set?: $Enums.InquiryStatus
 }
@@ -807,12 +687,25 @@ export type EnumInquiryPriorityFieldUpdateOperationsInput = {
   set?: $Enums.InquiryPriority
 }
 
+export type InquiryCreateNestedOneWithoutItemsInput = {
+  create?: Prisma.XOR<Prisma.InquiryCreateWithoutItemsInput, Prisma.InquiryUncheckedCreateWithoutItemsInput>
+  connectOrCreate?: Prisma.InquiryCreateOrConnectWithoutItemsInput
+  connect?: Prisma.InquiryWhereUniqueInput
+}
+
+export type InquiryUpdateOneRequiredWithoutItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.InquiryCreateWithoutItemsInput, Prisma.InquiryUncheckedCreateWithoutItemsInput>
+  connectOrCreate?: Prisma.InquiryCreateOrConnectWithoutItemsInput
+  upsert?: Prisma.InquiryUpsertWithoutItemsInput
+  connect?: Prisma.InquiryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.InquiryUpdateToOneWithWhereWithoutItemsInput, Prisma.InquiryUpdateWithoutItemsInput>, Prisma.InquiryUncheckedUpdateWithoutItemsInput>
+}
+
 export type InquiryCreateWithoutUserInput = {
   id?: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -825,17 +718,15 @@ export type InquiryCreateWithoutUserInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   address?: Prisma.AddressCreateNestedOneWithoutInquiriesInput
-  product: Prisma.ProductCreateNestedOneWithoutInquiriesInput
+  items?: Prisma.InquiryItemCreateNestedManyWithoutInquiryInput
 }
 
 export type InquiryUncheckedCreateWithoutUserInput = {
   id?: string
   addressId?: string | null
-  productId: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -847,6 +738,7 @@ export type InquiryUncheckedCreateWithoutUserInput = {
   nextFollowUp?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  items?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutInquiryInput
 }
 
 export type InquiryCreateOrConnectWithoutUserInput = {
@@ -882,11 +774,9 @@ export type InquiryScalarWhereInput = {
   id?: Prisma.StringFilter<"Inquiry"> | string
   userId?: Prisma.StringFilter<"Inquiry"> | string
   addressId?: Prisma.StringNullableFilter<"Inquiry"> | string | null
-  productId?: Prisma.StringFilter<"Inquiry"> | string
   customerName?: Prisma.StringFilter<"Inquiry"> | string
   customerEmail?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   customerPhone?: Prisma.StringFilter<"Inquiry"> | string
-  quantity?: Prisma.IntFilter<"Inquiry"> | number
   message?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   preferredContact?: Prisma.StringNullableFilter<"Inquiry"> | string | null
   preferredTime?: Prisma.StringNullableFilter<"Inquiry"> | string | null
@@ -905,7 +795,6 @@ export type InquiryCreateWithoutAddressInput = {
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -918,17 +807,15 @@ export type InquiryCreateWithoutAddressInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutInquiriesInput
-  product: Prisma.ProductCreateNestedOneWithoutInquiriesInput
+  items?: Prisma.InquiryItemCreateNestedManyWithoutInquiryInput
 }
 
 export type InquiryUncheckedCreateWithoutAddressInput = {
   id?: string
   userId: string
-  productId: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -940,6 +827,7 @@ export type InquiryUncheckedCreateWithoutAddressInput = {
   nextFollowUp?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  items?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutInquiryInput
 }
 
 export type InquiryCreateOrConnectWithoutAddressInput = {
@@ -968,12 +856,11 @@ export type InquiryUpdateManyWithWhereWithoutAddressInput = {
   data: Prisma.XOR<Prisma.InquiryUpdateManyMutationInput, Prisma.InquiryUncheckedUpdateManyWithoutAddressInput>
 }
 
-export type InquiryCreateWithoutProductInput = {
+export type InquiryCreateWithoutItemsInput = {
   id?: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -989,14 +876,13 @@ export type InquiryCreateWithoutProductInput = {
   address?: Prisma.AddressCreateNestedOneWithoutInquiriesInput
 }
 
-export type InquiryUncheckedCreateWithoutProductInput = {
+export type InquiryUncheckedCreateWithoutItemsInput = {
   id?: string
   userId: string
   addressId?: string | null
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -1010,40 +896,68 @@ export type InquiryUncheckedCreateWithoutProductInput = {
   updatedAt?: Date | string
 }
 
-export type InquiryCreateOrConnectWithoutProductInput = {
+export type InquiryCreateOrConnectWithoutItemsInput = {
   where: Prisma.InquiryWhereUniqueInput
-  create: Prisma.XOR<Prisma.InquiryCreateWithoutProductInput, Prisma.InquiryUncheckedCreateWithoutProductInput>
+  create: Prisma.XOR<Prisma.InquiryCreateWithoutItemsInput, Prisma.InquiryUncheckedCreateWithoutItemsInput>
 }
 
-export type InquiryCreateManyProductInputEnvelope = {
-  data: Prisma.InquiryCreateManyProductInput | Prisma.InquiryCreateManyProductInput[]
-  skipDuplicates?: boolean
+export type InquiryUpsertWithoutItemsInput = {
+  update: Prisma.XOR<Prisma.InquiryUpdateWithoutItemsInput, Prisma.InquiryUncheckedUpdateWithoutItemsInput>
+  create: Prisma.XOR<Prisma.InquiryCreateWithoutItemsInput, Prisma.InquiryUncheckedCreateWithoutItemsInput>
+  where?: Prisma.InquiryWhereInput
 }
 
-export type InquiryUpsertWithWhereUniqueWithoutProductInput = {
-  where: Prisma.InquiryWhereUniqueInput
-  update: Prisma.XOR<Prisma.InquiryUpdateWithoutProductInput, Prisma.InquiryUncheckedUpdateWithoutProductInput>
-  create: Prisma.XOR<Prisma.InquiryCreateWithoutProductInput, Prisma.InquiryUncheckedCreateWithoutProductInput>
+export type InquiryUpdateToOneWithWhereWithoutItemsInput = {
+  where?: Prisma.InquiryWhereInput
+  data: Prisma.XOR<Prisma.InquiryUpdateWithoutItemsInput, Prisma.InquiryUncheckedUpdateWithoutItemsInput>
 }
 
-export type InquiryUpdateWithWhereUniqueWithoutProductInput = {
-  where: Prisma.InquiryWhereUniqueInput
-  data: Prisma.XOR<Prisma.InquiryUpdateWithoutProductInput, Prisma.InquiryUncheckedUpdateWithoutProductInput>
+export type InquiryUpdateWithoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInquiryStatusFieldUpdateOperationsInput | $Enums.InquiryStatus
+  priority?: Prisma.EnumInquiryPriorityFieldUpdateOperationsInput | $Enums.InquiryPriority
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContacted?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutInquiriesNestedInput
+  address?: Prisma.AddressUpdateOneWithoutInquiriesNestedInput
 }
 
-export type InquiryUpdateManyWithWhereWithoutProductInput = {
-  where: Prisma.InquiryScalarWhereInput
-  data: Prisma.XOR<Prisma.InquiryUpdateManyMutationInput, Prisma.InquiryUncheckedUpdateManyWithoutProductInput>
+export type InquiryUncheckedUpdateWithoutItemsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerName?: Prisma.StringFieldUpdateOperationsInput | string
+  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
+  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumInquiryStatusFieldUpdateOperationsInput | $Enums.InquiryStatus
+  priority?: Prisma.EnumInquiryPriorityFieldUpdateOperationsInput | $Enums.InquiryPriority
+  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  lastContacted?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type InquiryCreateManyUserInput = {
   id?: string
   addressId?: string | null
-  productId: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -1062,7 +976,6 @@ export type InquiryUpdateWithoutUserInput = {
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1075,17 +988,15 @@ export type InquiryUpdateWithoutUserInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   address?: Prisma.AddressUpdateOneWithoutInquiriesNestedInput
-  product?: Prisma.ProductUpdateOneRequiredWithoutInquiriesNestedInput
+  items?: Prisma.InquiryItemUpdateManyWithoutInquiryNestedInput
 }
 
 export type InquiryUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1097,16 +1008,15 @@ export type InquiryUncheckedUpdateWithoutUserInput = {
   nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.InquiryItemUncheckedUpdateManyWithoutInquiryNestedInput
 }
 
 export type InquiryUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  productId?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1123,11 +1033,9 @@ export type InquiryUncheckedUpdateManyWithoutUserInput = {
 export type InquiryCreateManyAddressInput = {
   id?: string
   userId: string
-  productId: string
   customerName: string
   customerEmail?: string | null
   customerPhone: string
-  quantity?: number
   message?: string | null
   preferredContact?: string | null
   preferredTime?: string | null
@@ -1146,7 +1054,6 @@ export type InquiryUpdateWithoutAddressInput = {
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1159,17 +1066,15 @@ export type InquiryUpdateWithoutAddressInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutInquiriesNestedInput
-  product?: Prisma.ProductUpdateOneRequiredWithoutInquiriesNestedInput
+  items?: Prisma.InquiryItemUpdateManyWithoutInquiryNestedInput
 }
 
 export type InquiryUncheckedUpdateWithoutAddressInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1181,16 +1086,15 @@ export type InquiryUncheckedUpdateWithoutAddressInput = {
   nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.InquiryItemUncheckedUpdateManyWithoutInquiryNestedInput
 }
 
 export type InquiryUncheckedUpdateManyWithoutAddressInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  productId?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.StringFieldUpdateOperationsInput | string
   customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1204,101 +1108,44 @@ export type InquiryUncheckedUpdateManyWithoutAddressInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type InquiryCreateManyProductInput = {
-  id?: string
-  userId: string
-  addressId?: string | null
-  customerName: string
-  customerEmail?: string | null
-  customerPhone: string
-  quantity?: number
-  message?: string | null
-  preferredContact?: string | null
-  preferredTime?: string | null
-  status?: $Enums.InquiryStatus
-  priority?: $Enums.InquiryPriority
-  adminNotes?: string | null
-  assignedTo?: string | null
-  lastContacted?: Date | string | null
-  nextFollowUp?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
+
+/**
+ * Count Type InquiryCountOutputType
+ */
+
+export type InquiryCountOutputType = {
+  items: number
 }
 
-export type InquiryUpdateWithoutProductInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumInquiryStatusFieldUpdateOperationsInput | $Enums.InquiryStatus
-  priority?: Prisma.EnumInquiryPriorityFieldUpdateOperationsInput | $Enums.InquiryPriority
-  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastContacted?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneRequiredWithoutInquiriesNestedInput
-  address?: Prisma.AddressUpdateOneWithoutInquiriesNestedInput
+export type InquiryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  items?: boolean | InquiryCountOutputTypeCountItemsArgs
 }
 
-export type InquiryUncheckedUpdateWithoutProductInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumInquiryStatusFieldUpdateOperationsInput | $Enums.InquiryStatus
-  priority?: Prisma.EnumInquiryPriorityFieldUpdateOperationsInput | $Enums.InquiryPriority
-  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastContacted?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+/**
+ * InquiryCountOutputType without action
+ */
+export type InquiryCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InquiryCountOutputType
+   */
+  select?: Prisma.InquiryCountOutputTypeSelect<ExtArgs> | null
 }
 
-export type InquiryUncheckedUpdateManyWithoutProductInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  userId?: Prisma.StringFieldUpdateOperationsInput | string
-  addressId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customerName?: Prisma.StringFieldUpdateOperationsInput | string
-  customerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  customerPhone?: Prisma.StringFieldUpdateOperationsInput | string
-  quantity?: Prisma.IntFieldUpdateOperationsInput | number
-  message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  preferredContact?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  preferredTime?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  status?: Prisma.EnumInquiryStatusFieldUpdateOperationsInput | $Enums.InquiryStatus
-  priority?: Prisma.EnumInquiryPriorityFieldUpdateOperationsInput | $Enums.InquiryPriority
-  adminNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  assignedTo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  lastContacted?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  nextFollowUp?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+/**
+ * InquiryCountOutputType without action
+ */
+export type InquiryCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InquiryItemWhereInput
 }
-
 
 
 export type InquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   addressId?: boolean
-  productId?: boolean
   customerName?: boolean
   customerEmail?: boolean
   customerPhone?: boolean
-  quantity?: boolean
   message?: boolean
   preferredContact?: boolean
   preferredTime?: boolean
@@ -1312,18 +1159,17 @@ export type InquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Inquiry$addressArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  items?: boolean | Prisma.Inquiry$itemsArgs<ExtArgs>
+  _count?: boolean | Prisma.InquiryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inquiry"]>
 
 export type InquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   addressId?: boolean
-  productId?: boolean
   customerName?: boolean
   customerEmail?: boolean
   customerPhone?: boolean
-  quantity?: boolean
   message?: boolean
   preferredContact?: boolean
   preferredTime?: boolean
@@ -1337,18 +1183,15 @@ export type InquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Inquiry$addressArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inquiry"]>
 
 export type InquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
   addressId?: boolean
-  productId?: boolean
   customerName?: boolean
   customerEmail?: boolean
   customerPhone?: boolean
-  quantity?: boolean
   message?: boolean
   preferredContact?: boolean
   preferredTime?: boolean
@@ -1362,18 +1205,15 @@ export type InquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Inquiry$addressArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inquiry"]>
 
 export type InquirySelectScalar = {
   id?: boolean
   userId?: boolean
   addressId?: boolean
-  productId?: boolean
   customerName?: boolean
   customerEmail?: boolean
   customerPhone?: boolean
-  quantity?: boolean
   message?: boolean
   preferredContact?: boolean
   preferredTime?: boolean
@@ -1387,21 +1227,20 @@ export type InquirySelectScalar = {
   updatedAt?: boolean
 }
 
-export type InquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "addressId" | "productId" | "customerName" | "customerEmail" | "customerPhone" | "quantity" | "message" | "preferredContact" | "preferredTime" | "status" | "priority" | "adminNotes" | "assignedTo" | "lastContacted" | "nextFollowUp" | "createdAt" | "updatedAt", ExtArgs["result"]["inquiry"]>
+export type InquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "addressId" | "customerName" | "customerEmail" | "customerPhone" | "message" | "preferredContact" | "preferredTime" | "status" | "priority" | "adminNotes" | "assignedTo" | "lastContacted" | "nextFollowUp" | "createdAt" | "updatedAt", ExtArgs["result"]["inquiry"]>
 export type InquiryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Inquiry$addressArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  items?: boolean | Prisma.Inquiry$itemsArgs<ExtArgs>
+  _count?: boolean | Prisma.InquiryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type InquiryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Inquiry$addressArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 export type InquiryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   address?: boolean | Prisma.Inquiry$addressArgs<ExtArgs>
-  product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
 }
 
 export type $InquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1409,17 +1248,15 @@ export type $InquiryPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
     address: Prisma.$AddressPayload<ExtArgs> | null
-    product: Prisma.$ProductPayload<ExtArgs>
+    items: Prisma.$InquiryItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
     addressId: string | null
-    productId: string
     customerName: string
     customerEmail: string | null
     customerPhone: string
-    quantity: number
     message: string | null
     preferredContact: string | null
     preferredTime: string | null
@@ -1827,7 +1664,7 @@ export interface Prisma__InquiryClient<T, Null = never, ExtArgs extends runtime.
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   address<T extends Prisma.Inquiry$addressArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Inquiry$addressArgs<ExtArgs>>): Prisma.Prisma__AddressClient<runtime.Types.Result.GetResult<Prisma.$AddressPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  items<T extends Prisma.Inquiry$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Inquiry$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1860,11 +1697,9 @@ export interface InquiryFieldRefs {
   readonly id: Prisma.FieldRef<"Inquiry", 'String'>
   readonly userId: Prisma.FieldRef<"Inquiry", 'String'>
   readonly addressId: Prisma.FieldRef<"Inquiry", 'String'>
-  readonly productId: Prisma.FieldRef<"Inquiry", 'String'>
   readonly customerName: Prisma.FieldRef<"Inquiry", 'String'>
   readonly customerEmail: Prisma.FieldRef<"Inquiry", 'String'>
   readonly customerPhone: Prisma.FieldRef<"Inquiry", 'String'>
-  readonly quantity: Prisma.FieldRef<"Inquiry", 'Int'>
   readonly message: Prisma.FieldRef<"Inquiry", 'String'>
   readonly preferredContact: Prisma.FieldRef<"Inquiry", 'String'>
   readonly preferredTime: Prisma.FieldRef<"Inquiry", 'String'>
@@ -2288,6 +2123,30 @@ export type Inquiry$addressArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.AddressInclude<ExtArgs> | null
   where?: Prisma.AddressWhereInput
+}
+
+/**
+ * Inquiry.items
+ */
+export type Inquiry$itemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the InquiryItem
+   */
+  select?: Prisma.InquiryItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the InquiryItem
+   */
+  omit?: Prisma.InquiryItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InquiryItemInclude<ExtArgs> | null
+  where?: Prisma.InquiryItemWhereInput
+  orderBy?: Prisma.InquiryItemOrderByWithRelationInput | Prisma.InquiryItemOrderByWithRelationInput[]
+  cursor?: Prisma.InquiryItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InquiryItemScalarFieldEnum | Prisma.InquiryItemScalarFieldEnum[]
 }
 
 /**

@@ -68,6 +68,11 @@ export type ProductImage = Prisma.ProductImageModel
  */
 export type Inquiry = Prisma.InquiryModel
 /**
+ * Model InquiryItem
+ * 
+ */
+export type InquiryItem = Prisma.InquiryItemModel
+/**
  * Model Review
  * 
  */

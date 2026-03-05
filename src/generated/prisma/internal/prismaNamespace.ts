@@ -400,6 +400,7 @@ export const ModelName = {
   Product: 'Product',
   ProductImage: 'ProductImage',
   Inquiry: 'Inquiry',
+  InquiryItem: 'InquiryItem',
   Review: 'Review'
 } as const
 
@@ -416,7 +417,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "account" | "session" | "verificationToken" | "address" | "phoneOTP" | "category" | "product" | "productImage" | "inquiry" | "review"
+    modelProps: "user" | "account" | "session" | "verificationToken" | "address" | "phoneOTP" | "category" | "product" | "productImage" | "inquiry" | "inquiryItem" | "review"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1160,6 +1161,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    InquiryItem: {
+      payload: Prisma.$InquiryItemPayload<ExtArgs>
+      fields: Prisma.InquiryItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InquiryItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InquiryItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>
+        }
+        findFirst: {
+          args: Prisma.InquiryItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InquiryItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>
+        }
+        findMany: {
+          args: Prisma.InquiryItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>[]
+        }
+        create: {
+          args: Prisma.InquiryItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>
+        }
+        createMany: {
+          args: Prisma.InquiryItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InquiryItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>[]
+        }
+        delete: {
+          args: Prisma.InquiryItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>
+        }
+        update: {
+          args: Prisma.InquiryItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.InquiryItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InquiryItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InquiryItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.InquiryItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InquiryItemPayload>
+        }
+        aggregate: {
+          args: Prisma.InquiryItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInquiryItem>
+        }
+        groupBy: {
+          args: Prisma.InquiryItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InquiryItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InquiryItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InquiryItemCountAggregateOutputType> | number
+        }
+      }
+    }
     Review: {
       payload: Prisma.$ReviewPayload<ExtArgs>
       fields: Prisma.ReviewFieldRefs
@@ -1393,11 +1468,9 @@ export const InquiryScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   addressId: 'addressId',
-  productId: 'productId',
   customerName: 'customerName',
   customerEmail: 'customerEmail',
   customerPhone: 'customerPhone',
-  quantity: 'quantity',
   message: 'message',
   preferredContact: 'preferredContact',
   preferredTime: 'preferredTime',
@@ -1412,6 +1485,17 @@ export const InquiryScalarFieldEnum = {
 } as const
 
 export type InquiryScalarFieldEnum = (typeof InquiryScalarFieldEnum)[keyof typeof InquiryScalarFieldEnum]
+
+
+export const InquiryItemScalarFieldEnum = {
+  id: 'id',
+  inquiryId: 'inquiryId',
+  productId: 'productId',
+  quantity: 'quantity',
+  createdAt: 'createdAt'
+} as const
+
+export type InquiryItemScalarFieldEnum = (typeof InquiryItemScalarFieldEnum)[keyof typeof InquiryItemScalarFieldEnum]
 
 
 export const ReviewScalarFieldEnum = {
@@ -1686,6 +1770,7 @@ export type GlobalOmitConfig = {
   product?: Prisma.ProductOmit
   productImage?: Prisma.ProductImageOmit
   inquiry?: Prisma.InquiryOmit
+  inquiryItem?: Prisma.InquiryItemOmit
   review?: Prisma.ReviewOmit
 }
 

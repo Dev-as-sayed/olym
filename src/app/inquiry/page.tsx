@@ -18,46 +18,72 @@ import {
   Package,
   Send,
   CheckCircle,
-  AlertCircle,
   Globe,
   Sparkles,
   Shield,
   Clock,
   HelpCircle,
   ArrowLeft,
-  CreditCard,
   Truck,
+  Calendar,
+  Clock3,
+  Sparkle,
+  Building,
+  Home,
 } from "lucide-react";
+import { useSession } from "next-auth/react";
 
 const InquiryPage = () => {
   const router = useRouter();
+  const { data: session, status } = useSession();
+
+  console.log("Session Data:", session);
   const dispatch = useAppDispatch();
 
   const cartItems = useAppSelector((state) => state.cart.cartItems);
+  const user = useAppSelector((state) => state.auth.user); // Assuming you have auth slice
+
+  console.log("Cart Items:", user);
 
   const [createInquiry, { isLoading }] = useCreateInquiryMutation();
 
   const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    country: "",
+    customerName: user?.name || "",
+    customerEmail: user?.email || "",
+    customerPhone: user?.phone || "",
     message: "",
   });
 
+  const [address, setAddress] = useState({
+    division: "Dhaka",
+    district: "",
+    area: "",
+    address: "",
+  });
+
   const [preferredContact, setPreferredContact] = useState<
-    "email" | "phone" | "whatsapp"
-  >("email");
+    "Phone" | "Email" | "WhatsApp"
+  >("Phone");
+
+  const [preferredTime, setPreferredTime] = useState<
+    "Any time" | "Morning" | "Afternoon" | "Evening"
+  >("Any time");
 
   const [agreeToTerms, setAgreeToTerms] = useState(false);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >,
   ) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    if (name.startsWith("address.")) {
+      const addressField = name.split(".")[1];
+      setAddress((prev) => ({ ...prev, [addressField]: value }));
+    } else {
+      setForm((prev) => ({ ...prev, [name]: value }));
+    }
   };
 
   const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
@@ -74,28 +100,32 @@ const InquiryPage = () => {
       return;
     }
 
+    // Prepare payload according to API schema
     const payload = {
-      customer: {
-        ...form,
-        preferredContact,
-      },
-      products: cartItems.map((item) => ({
+      userId: user?.id || "guest-user-id", // You'll need to handle guest users
+      addressId:
+        address.district && address.area && address.address
+          ? undefined // Address will be created separately if needed
+          : undefined,
+
+      customerName: form.customerName,
+      customerEmail: form.customerEmail,
+      customerPhone: form.customerPhone,
+
+      message: form.message,
+      preferredContact: preferredContact,
+      preferredTime: preferredTime,
+
+      items: cartItems.map((item) => ({
         productId: item.id,
-        name: item.name,
-        price: item.discountedPrice || item.price,
         quantity: item.quantity,
-        image: item.image,
+        // message per item is optional, you can add if needed
       })),
-      totalAmount: totalPrice,
-      totalItems,
     };
 
     try {
       await createInquiry(payload).unwrap();
-
       dispatch(clearCart());
-
-      // Show success message
       router.push("/inquiry/success");
     } catch (error) {
       console.error(error);
@@ -105,9 +135,26 @@ const InquiryPage = () => {
 
   const isFormValid = () => {
     return (
-      form.name && form.email && form.phone && form.message && agreeToTerms
+      form.customerName &&
+      form.customerEmail &&
+      form.customerPhone &&
+      form.message &&
+      agreeToTerms
     );
   };
+
+  const contactMethods = [
+    { id: "Phone", label: "Phone Call", icon: Phone },
+    { id: "Email", label: "Email", icon: Mail },
+    { id: "WhatsApp", label: "WhatsApp", icon: MessageSquare },
+  ];
+
+  const timeSlots = [
+    { id: "Any time", label: "Any Time", icon: Clock },
+    { id: "Morning", label: "Morning (9AM-12PM)", icon: Calendar },
+    { id: "Afternoon", label: "Afternoon (12PM-5PM)", icon: Clock3 },
+    { id: "Evening", label: "Evening (5PM-8PM)", icon: Sparkle },
+  ];
 
   if (cartItems.length === 0) {
     return (
@@ -147,7 +194,7 @@ const InquiryPage = () => {
         {/* Header */}
         <div className="mb-10">
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-14 h-14 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
+            <div className="w-14 h-14 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg">
               <MessageSquare className="w-7 h-7 text-white" />
             </div>
             <div>
@@ -157,36 +204,6 @@ const InquiryPage = () => {
               <p className="text-gray-600 mt-1">
                 Get detailed information about your selected products
               </p>
-            </div>
-          </div>
-
-          {/* Progress Steps */}
-          <div className="mt-8">
-            <div className="flex items-center justify-between max-w-2xl">
-              <div className="flex items-center">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white">
-                  <ShoppingBag className="h-4 w-4" />
-                </div>
-                <span className="ml-2 text-sm font-medium text-gray-900">
-                  Cart
-                </span>
-              </div>
-              <div className="h-0.5 w-16 bg-blue-600 mx-2" />
-              <div className="flex items-center">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-blue-600 text-white">
-                  2
-                </div>
-                <span className="ml-2 text-sm font-medium text-gray-900">
-                  Inquiry
-                </span>
-              </div>
-              <div className="h-0.5 w-16 bg-gray-200 mx-2" />
-              <div className="flex items-center">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-gray-300 text-gray-400">
-                  3
-                </div>
-                <span className="ml-2 text-sm text-gray-500">Response</span>
-              </div>
             </div>
           </div>
         </div>
@@ -206,12 +223,14 @@ const InquiryPage = () => {
                   </h2>
                   <p className="text-sm text-gray-500">How can we reach you?</p>
                 </div>
-                {form.name && form.email && form.phone && (
-                  <Badge className="ml-auto bg-emerald-50 text-emerald-700 border-emerald-200">
-                    <CheckCircle className="mr-1 h-3 w-3" />
-                    Complete
-                  </Badge>
-                )}
+                {form.customerName &&
+                  form.customerEmail &&
+                  form.customerPhone && (
+                    <Badge className="ml-auto bg-emerald-50 text-emerald-700 border-emerald-200">
+                      <CheckCircle className="mr-1 h-3 w-3" />
+                      Complete
+                    </Badge>
+                  )}
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-4">
@@ -222,12 +241,12 @@ const InquiryPage = () => {
                       Full Name <span className="text-red-500">*</span>
                     </label>
                     <input
-                      name="name"
+                      name="customerName"
                       required
                       placeholder="John Doe"
-                      value={form.name}
+                      value={form.customerName}
                       onChange={handleChange}
-                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all"
                     />
                   </div>
 
@@ -237,45 +256,90 @@ const InquiryPage = () => {
                       Email <span className="text-red-500">*</span>
                     </label>
                     <input
-                      name="email"
+                      name="customerEmail"
                       type="email"
                       required
                       placeholder="john@example.com"
-                      value={form.email}
+                      value={form.customerEmail}
                       onChange={handleChange}
-                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
+                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all"
                     />
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                      <Phone className="h-4 w-4 text-gray-400" />
-                      Phone <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                      name="phone"
-                      required
-                      placeholder="+880 1XXXXXXXXX"
-                      value={form.phone}
-                      onChange={handleChange}
-                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                    />
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                    <Phone className="h-4 w-4 text-gray-400" />
+                    Phone Number <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    name="customerPhone"
+                    required
+                    placeholder="+880 1XXXXXXXXX"
+                    value={form.customerPhone}
+                    onChange={handleChange}
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all"
+                  />
+                </div>
+
+                {/* Address Section (Optional) */}
+                <div className="pt-4 border-t border-gray-100">
+                  <div className="flex items-center gap-2 mb-4">
+                    <MapPin className="h-4 w-4 text-gray-400" />
+                    <h3 className="font-medium text-gray-900">
+                      Delivery Address (Optional)
+                    </h3>
                   </div>
 
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
-                      <Globe className="h-4 w-4 text-gray-400" />
-                      Country
-                    </label>
-                    <input
-                      name="country"
-                      placeholder="Bangladesh"
-                      value={form.country}
-                      onChange={handleChange}
-                      className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all"
-                    />
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                        <Building className="h-4 w-4 text-gray-400" />
+                        District
+                      </label>
+                      <select
+                        name="address.district"
+                        value={address.district}
+                        onChange={handleChange}
+                        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all"
+                      >
+                        <option value="">Select District</option>
+                        <option value="Dhaka">Dhaka</option>
+                        <option value="Chittagong">Chittagong</option>
+                        <option value="Khulna">Khulna</option>
+                        <option value="Rajshahi">Rajshahi</option>
+                        <option value="Sylhet">Sylhet</option>
+                      </select>
+                    </div>
+
+                    <div className="space-y-2">
+                      <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                        <MapPin className="h-4 w-4 text-gray-400" />
+                        Area / Thana
+                      </label>
+                      <input
+                        name="address.area"
+                        placeholder="Enter your area"
+                        value={address.area}
+                        onChange={handleChange}
+                        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all"
+                      />
+                    </div>
+
+                    <div className="space-y-2 md:col-span-2">
+                      <label className="text-sm font-medium text-gray-700 flex items-center gap-2">
+                        <Home className="h-4 w-4 text-gray-400" />
+                        Full Address
+                      </label>
+                      <textarea
+                        name="address.address"
+                        rows={2}
+                        placeholder="House no., Road no., Building name"
+                        value={address.address}
+                        onChange={handleChange}
+                        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all resize-none"
+                      />
+                    </div>
                   </div>
                 </div>
 
@@ -284,32 +348,44 @@ const InquiryPage = () => {
                   <label className="text-sm font-medium text-gray-700">
                     Preferred Contact Method
                   </label>
-                  <div className="flex gap-3">
-                    {[
-                      { id: "email", label: "Email", icon: Mail },
-                      { id: "phone", label: "Phone", icon: Phone },
-                      {
-                        id: "whatsapp",
-                        label: "WhatsApp",
-                        icon: MessageSquare,
-                      },
-                    ].map((method) => (
+                  <div className="grid grid-cols-3 gap-3">
+                    {contactMethods.map((method) => (
                       <button
                         key={method.id}
                         type="button"
-                        onClick={() =>
-                          setPreferredContact(
-                            method.id as typeof preferredContact,
-                          )
-                        }
-                        className={`flex-1 flex items-center justify-center gap-2 rounded-lg border-2 px-4 py-3 text-sm font-medium transition-all ${
+                        onClick={() => setPreferredContact(method.id as any)}
+                        className={`flex items-center justify-center gap-2 rounded-lg border-2 px-3 py-3 text-sm font-medium transition-all ${
                           preferredContact === method.id
-                            ? "border-blue-500 bg-blue-50 text-blue-700"
+                            ? "border-purple-500 bg-purple-50 text-purple-700"
                             : "border-gray-200 text-gray-600 hover:border-gray-300 hover:bg-gray-50"
                         }`}
                       >
                         <method.icon className="h-4 w-4" />
-                        {method.label}
+                        <span className="hidden sm:inline">{method.label}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Preferred Time */}
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-gray-700">
+                    Preferred Contact Time
+                  </label>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                    {timeSlots.map((slot) => (
+                      <button
+                        key={slot.id}
+                        type="button"
+                        onClick={() => setPreferredTime(slot.id as any)}
+                        className={`flex items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm transition-all ${
+                          preferredTime === slot.id
+                            ? "border-purple-500 bg-purple-50 text-purple-700"
+                            : "border-gray-200 hover:border-gray-300 hover:bg-gray-50"
+                        }`}
+                      >
+                        <slot.icon className="h-4 w-4" />
+                        <span className="hidden sm:inline">{slot.label}</span>
                       </button>
                     ))}
                   </div>
@@ -328,7 +404,7 @@ const InquiryPage = () => {
                     placeholder="Tell us what you'd like to know about these products (pricing, availability, specifications, bulk orders, etc.)"
                     value={form.message}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 transition-all resize-none"
+                    className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 placeholder:text-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-100 transition-all resize-none"
                   />
                 </div>
 
@@ -339,17 +415,20 @@ const InquiryPage = () => {
                     id="terms"
                     checked={agreeToTerms}
                     onChange={(e) => setAgreeToTerms(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                    className="mt-1 h-4 w-4 rounded border-gray-300 text-purple-600 focus:ring-purple-500"
                   />
                   <label htmlFor="terms" className="text-xs text-gray-600">
                     I agree to the{" "}
-                    <a href="/terms" className="text-blue-600 hover:underline">
+                    <a
+                      href="/terms"
+                      className="text-purple-600 hover:underline"
+                    >
                       Terms & Conditions
                     </a>{" "}
                     and{" "}
                     <a
                       href="/privacy"
-                      className="text-blue-600 hover:underline"
+                      className="text-purple-600 hover:underline"
                     >
                       Privacy Policy
                     </a>
@@ -359,10 +438,10 @@ const InquiryPage = () => {
             </div>
 
             {/* Additional Information */}
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl border border-blue-100 p-6">
+            <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl border border-purple-100 p-6">
               <div className="flex items-start gap-4">
                 <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-sm">
-                  <HelpCircle className="w-5 h-5 text-blue-600" />
+                  <HelpCircle className="w-5 h-5 text-purple-600" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-gray-900 mb-1">
@@ -426,7 +505,7 @@ const InquiryPage = () => {
                           </h4>
                           <div className="mt-2 flex items-center justify-between">
                             <span className="text-sm text-gray-500">
-                              Unit Price: ৳{price.toFixed(2)}
+                              ৳{price.toFixed(2)} each
                             </span>
                             <span className="font-semibold text-gray-900">
                               ৳{(price * item.quantity).toFixed(2)}
@@ -462,6 +541,26 @@ const InquiryPage = () => {
                     </span>
                   </div>
 
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="flex items-center gap-2 text-gray-600">
+                      <MessageSquare className="h-4 w-4 text-gray-400" />
+                      Contact Via
+                    </span>
+                    <span className="font-semibold text-gray-900">
+                      {preferredContact}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="flex items-center gap-2 text-gray-600">
+                      <Calendar className="h-4 w-4 text-gray-400" />
+                      Preferred Time
+                    </span>
+                    <span className="font-semibold text-gray-900">
+                      {preferredTime}
+                    </span>
+                  </div>
+
                   <div className="h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
 
                   <div className="flex items-center justify-between">
@@ -474,14 +573,14 @@ const InquiryPage = () => {
                   </div>
 
                   {/* Response Time */}
-                  <div className="rounded-lg bg-gradient-to-r from-blue-50 to-indigo-50 p-4">
+                  <div className="rounded-lg bg-gradient-to-r from-purple-50 to-indigo-50 p-4">
                     <div className="flex items-center gap-3">
-                      <Clock className="h-5 w-5 text-blue-600" />
+                      <Clock className="h-5 w-5 text-purple-600" />
                       <div>
                         <p className="text-sm font-medium text-gray-900">
                           Expected Response Time
                         </p>
-                        <p className="text-sm text-blue-700">
+                        <p className="text-sm text-purple-700">
                           Within 24-48 hours
                         </p>
                       </div>
@@ -517,7 +616,7 @@ const InquiryPage = () => {
 
                     <div className="grid grid-cols-3 gap-2">
                       <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
-                        <Globe className="h-5 w-5 text-blue-600 mb-1" />
+                        <Globe className="h-5 w-5 text-purple-600 mb-1" />
                         <span className="text-xs font-medium text-gray-700">
                           Global
                         </span>
@@ -531,7 +630,7 @@ const InquiryPage = () => {
                         <span className="text-xs text-gray-500">Assured</span>
                       </div>
                       <div className="flex flex-col items-center rounded-lg bg-gray-50 p-3">
-                        <Truck className="h-5 w-5 text-emerald-600 mb-1" />
+                        <Truck className="h-5 w-5 text-purple-600 mb-1" />
                         <span className="text-xs font-medium text-gray-700">
                           Worldwide
                         </span>
@@ -560,6 +659,7 @@ const InquiryPage = () => {
                   onClick={() =>
                     window.open("https://wa.me/8801712345678", "_blank")
                   }
+                  className="border-purple-200 text-purple-700 hover:bg-purple-50"
                 >
                   <MessageSquare className="mr-2 h-4 w-4" />
                   Live Chat

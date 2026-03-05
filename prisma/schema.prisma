@@ -171,7 +171,7 @@ model Product {
 
   images     ProductImage[]
   reviews    Review[]
-  inquiries  Inquiry[]
+  inquiryItems InquiryItem[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -193,7 +193,6 @@ model Inquiry {
   id        String @id @default(uuid())
   userId    String
   addressId String?
-  productId String
 
   // Customer Information
   customerName  String
@@ -201,35 +200,47 @@ model Inquiry {
   customerPhone String
 
   // Inquiry Details
-  quantity      Int     @default(1)
-  message       String?
-  preferredContact String? // Phone, Email, WhatsApp etc.
-  preferredTime    String? // Preferred contact time
+  message String?
 
-  // Status & Priority
-  status        InquiryStatus @default(PENDING)
-  priority      InquiryPriority @default(MEDIUM)
+  preferredContact String?
+  preferredTime    String?
 
-  // Admin Notes
-  adminNotes    String?
-  assignedTo    String? // Admin user ID or name
+  status   InquiryStatus   @default(PENDING)
+  priority InquiryPriority @default(MEDIUM)
 
-  // Follow up
+  adminNotes String?
+  assignedTo String?
+
   lastContacted DateTime?
   nextFollowUp  DateTime?
 
-  // Relationships
-  user      User     @relation(fields: [userId], references: [id])
-  address   Address? @relation(fields: [addressId], references: [id])
-  product   Product  @relation(fields: [productId], references: [id])
+  // Relations
+  user    User     @relation(fields: [userId], references: [id])
+  address Address? @relation(fields: [addressId], references: [id])
 
-  // Tracking
+  items InquiryItem[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
   @@index([status])
   @@index([priority])
   @@index([createdAt])
+}
+
+
+model InquiryItem {
+  id        String @id @default(uuid())
+
+  inquiryId String
+  productId String
+
+  quantity  Int @default(1)
+
+  inquiry Inquiry @relation(fields: [inquiryId], references: [id])
+  product Product @relation(fields: [productId], references: [id])
+
+  createdAt DateTime @default(now())
 }
 
 //////////////////////////////////////

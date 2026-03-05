@@ -275,7 +275,7 @@ export type ProductWhereInput = {
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   images?: Prisma.ProductImageListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
-  inquiries?: Prisma.InquiryListRelationFilter
+  inquiryItems?: Prisma.InquiryItemListRelationFilter
 }
 
 export type ProductOrderByWithRelationInput = {
@@ -293,7 +293,7 @@ export type ProductOrderByWithRelationInput = {
   category?: Prisma.CategoryOrderByWithRelationInput
   images?: Prisma.ProductImageOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
-  inquiries?: Prisma.InquiryOrderByRelationAggregateInput
+  inquiryItems?: Prisma.InquiryItemOrderByRelationAggregateInput
 }
 
 export type ProductWhereUniqueInput = Prisma.AtLeast<{
@@ -314,7 +314,7 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   images?: Prisma.ProductImageListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
-  inquiries?: Prisma.InquiryListRelationFilter
+  inquiryItems?: Prisma.InquiryItemListRelationFilter
 }, "id" | "slug">
 
 export type ProductOrderByWithAggregationInput = {
@@ -367,7 +367,7 @@ export type ProductCreateInput = {
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateInput = {
@@ -384,7 +384,7 @@ export type ProductUncheckedCreateInput = {
   updatedAt?: Date | string
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductUpdateInput = {
@@ -401,7 +401,7 @@ export type ProductUpdateInput = {
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateInput = {
@@ -418,7 +418,7 @@ export type ProductUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyInput = {
@@ -607,18 +607,18 @@ export type ProductUpdateOneRequiredWithoutImagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutImagesInput, Prisma.ProductUpdateWithoutImagesInput>, Prisma.ProductUncheckedUpdateWithoutImagesInput>
 }
 
-export type ProductCreateNestedOneWithoutInquiriesInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutInquiriesInput, Prisma.ProductUncheckedCreateWithoutInquiriesInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutInquiriesInput
+export type ProductCreateNestedOneWithoutInquiryItemsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutInquiryItemsInput, Prisma.ProductUncheckedCreateWithoutInquiryItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutInquiryItemsInput
   connect?: Prisma.ProductWhereUniqueInput
 }
 
-export type ProductUpdateOneRequiredWithoutInquiriesNestedInput = {
-  create?: Prisma.XOR<Prisma.ProductCreateWithoutInquiriesInput, Prisma.ProductUncheckedCreateWithoutInquiriesInput>
-  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutInquiriesInput
-  upsert?: Prisma.ProductUpsertWithoutInquiriesInput
+export type ProductUpdateOneRequiredWithoutInquiryItemsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutInquiryItemsInput, Prisma.ProductUncheckedCreateWithoutInquiryItemsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutInquiryItemsInput
+  upsert?: Prisma.ProductUpsertWithoutInquiryItemsInput
   connect?: Prisma.ProductWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutInquiriesInput, Prisma.ProductUpdateWithoutInquiriesInput>, Prisma.ProductUncheckedUpdateWithoutInquiriesInput>
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutInquiryItemsInput, Prisma.ProductUpdateWithoutInquiryItemsInput>, Prisma.ProductUncheckedUpdateWithoutInquiryItemsInput>
 }
 
 export type ProductCreateNestedOneWithoutReviewsInput = {
@@ -648,7 +648,7 @@ export type ProductCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutCategoryInput = {
@@ -664,7 +664,7 @@ export type ProductUncheckedCreateWithoutCategoryInput = {
   updatedAt?: Date | string
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutCategoryInput = {
@@ -723,7 +723,7 @@ export type ProductCreateWithoutImagesInput = {
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutImagesInput = {
@@ -739,7 +739,7 @@ export type ProductUncheckedCreateWithoutImagesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutImagesInput = {
@@ -771,7 +771,7 @@ export type ProductUpdateWithoutImagesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutImagesInput = {
@@ -787,10 +787,10 @@ export type ProductUncheckedUpdateWithoutImagesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
-export type ProductCreateWithoutInquiriesInput = {
+export type ProductCreateWithoutInquiryItemsInput = {
   id?: string
   name: string
   slug: string
@@ -806,7 +806,7 @@ export type ProductCreateWithoutInquiriesInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutProductInput
 }
 
-export type ProductUncheckedCreateWithoutInquiriesInput = {
+export type ProductUncheckedCreateWithoutInquiryItemsInput = {
   id?: string
   name: string
   slug: string
@@ -822,23 +822,23 @@ export type ProductUncheckedCreateWithoutInquiriesInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutProductInput
 }
 
-export type ProductCreateOrConnectWithoutInquiriesInput = {
+export type ProductCreateOrConnectWithoutInquiryItemsInput = {
   where: Prisma.ProductWhereUniqueInput
-  create: Prisma.XOR<Prisma.ProductCreateWithoutInquiriesInput, Prisma.ProductUncheckedCreateWithoutInquiriesInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutInquiryItemsInput, Prisma.ProductUncheckedCreateWithoutInquiryItemsInput>
 }
 
-export type ProductUpsertWithoutInquiriesInput = {
-  update: Prisma.XOR<Prisma.ProductUpdateWithoutInquiriesInput, Prisma.ProductUncheckedUpdateWithoutInquiriesInput>
-  create: Prisma.XOR<Prisma.ProductCreateWithoutInquiriesInput, Prisma.ProductUncheckedCreateWithoutInquiriesInput>
+export type ProductUpsertWithoutInquiryItemsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutInquiryItemsInput, Prisma.ProductUncheckedUpdateWithoutInquiryItemsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutInquiryItemsInput, Prisma.ProductUncheckedCreateWithoutInquiryItemsInput>
   where?: Prisma.ProductWhereInput
 }
 
-export type ProductUpdateToOneWithWhereWithoutInquiriesInput = {
+export type ProductUpdateToOneWithWhereWithoutInquiryItemsInput = {
   where?: Prisma.ProductWhereInput
-  data: Prisma.XOR<Prisma.ProductUpdateWithoutInquiriesInput, Prisma.ProductUncheckedUpdateWithoutInquiriesInput>
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutInquiryItemsInput, Prisma.ProductUncheckedUpdateWithoutInquiryItemsInput>
 }
 
-export type ProductUpdateWithoutInquiriesInput = {
+export type ProductUpdateWithoutInquiryItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -854,7 +854,7 @@ export type ProductUpdateWithoutInquiriesInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
 }
 
-export type ProductUncheckedUpdateWithoutInquiriesInput = {
+export type ProductUncheckedUpdateWithoutInquiryItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
@@ -883,7 +883,7 @@ export type ProductCreateWithoutReviewsInput = {
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemCreateNestedManyWithoutProductInput
 }
 
 export type ProductUncheckedCreateWithoutReviewsInput = {
@@ -899,7 +899,7 @@ export type ProductUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutProductInput
+  inquiryItems?: Prisma.InquiryItemUncheckedCreateNestedManyWithoutProductInput
 }
 
 export type ProductCreateOrConnectWithoutReviewsInput = {
@@ -931,7 +931,7 @@ export type ProductUpdateWithoutReviewsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutReviewsInput = {
@@ -947,7 +947,7 @@ export type ProductUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyCategoryInput = {
@@ -976,7 +976,7 @@ export type ProductUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateWithoutCategoryInput = {
@@ -992,7 +992,7 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutProductNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutProductNestedInput
+  inquiryItems?: Prisma.InquiryItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductUncheckedUpdateManyWithoutCategoryInput = {
@@ -1016,13 +1016,13 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
 export type ProductCountOutputType = {
   images: number
   reviews: number
-  inquiries: number
+  inquiryItems: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   images?: boolean | ProductCountOutputTypeCountImagesArgs
   reviews?: boolean | ProductCountOutputTypeCountReviewsArgs
-  inquiries?: boolean | ProductCountOutputTypeCountInquiriesArgs
+  inquiryItems?: boolean | ProductCountOutputTypeCountInquiryItemsArgs
 }
 
 /**
@@ -1052,8 +1052,8 @@ export type ProductCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types
 /**
  * ProductCountOutputType without action
  */
-export type ProductCountOutputTypeCountInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.InquiryWhereInput
+export type ProductCountOutputTypeCountInquiryItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InquiryItemWhereInput
 }
 
 
@@ -1072,7 +1072,7 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   reviews?: boolean | Prisma.Product$reviewsArgs<ExtArgs>
-  inquiries?: boolean | Prisma.Product$inquiriesArgs<ExtArgs>
+  inquiryItems?: boolean | Prisma.Product$inquiryItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
@@ -1125,7 +1125,7 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   reviews?: boolean | Prisma.Product$reviewsArgs<ExtArgs>
-  inquiries?: boolean | Prisma.Product$inquiriesArgs<ExtArgs>
+  inquiryItems?: boolean | Prisma.Product$inquiryItemsArgs<ExtArgs>
   _count?: boolean | Prisma.ProductCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1141,7 +1141,7 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     category: Prisma.$CategoryPayload<ExtArgs>
     images: Prisma.$ProductImagePayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
-    inquiries: Prisma.$InquiryPayload<ExtArgs>[]
+    inquiryItems: Prisma.$InquiryItemPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1552,7 +1552,7 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   images<T extends Prisma.Product$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Product$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  inquiries<T extends Prisma.Product$inquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inquiryItems<T extends Prisma.Product$inquiryItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inquiryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2037,27 +2037,27 @@ export type Product$reviewsArgs<ExtArgs extends runtime.Types.Extensions.Interna
 }
 
 /**
- * Product.inquiries
+ * Product.inquiryItems
  */
-export type Product$inquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type Product$inquiryItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Inquiry
+   * Select specific fields to fetch from the InquiryItem
    */
-  select?: Prisma.InquirySelect<ExtArgs> | null
+  select?: Prisma.InquiryItemSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Inquiry
+   * Omit specific fields from the InquiryItem
    */
-  omit?: Prisma.InquiryOmit<ExtArgs> | null
+  omit?: Prisma.InquiryItemOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.InquiryInclude<ExtArgs> | null
-  where?: Prisma.InquiryWhereInput
-  orderBy?: Prisma.InquiryOrderByWithRelationInput | Prisma.InquiryOrderByWithRelationInput[]
-  cursor?: Prisma.InquiryWhereUniqueInput
+  include?: Prisma.InquiryItemInclude<ExtArgs> | null
+  where?: Prisma.InquiryItemWhereInput
+  orderBy?: Prisma.InquiryItemOrderByWithRelationInput | Prisma.InquiryItemOrderByWithRelationInput[]
+  cursor?: Prisma.InquiryItemWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.InquiryScalarFieldEnum | Prisma.InquiryScalarFieldEnum[]
+  distinct?: Prisma.InquiryItemScalarFieldEnum | Prisma.InquiryItemScalarFieldEnum[]
 }
 
 /**

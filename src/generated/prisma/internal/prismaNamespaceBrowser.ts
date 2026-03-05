@@ -59,6 +59,7 @@ export const ModelName = {
   Product: 'Product',
   ProductImage: 'ProductImage',
   Inquiry: 'Inquiry',
+  InquiryItem: 'InquiryItem',
   Review: 'Review'
 } as const
 
@@ -198,11 +199,9 @@ export const InquiryScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   addressId: 'addressId',
-  productId: 'productId',
   customerName: 'customerName',
   customerEmail: 'customerEmail',
   customerPhone: 'customerPhone',
-  quantity: 'quantity',
   message: 'message',
   preferredContact: 'preferredContact',
   preferredTime: 'preferredTime',
@@ -217,6 +216,17 @@ export const InquiryScalarFieldEnum = {
 } as const
 
 export type InquiryScalarFieldEnum = (typeof InquiryScalarFieldEnum)[keyof typeof InquiryScalarFieldEnum]
+
+
+export const InquiryItemScalarFieldEnum = {
+  id: 'id',
+  inquiryId: 'inquiryId',
+  productId: 'productId',
+  quantity: 'quantity',
+  createdAt: 'createdAt'
+} as const
+
+export type InquiryItemScalarFieldEnum = (typeof InquiryItemScalarFieldEnum)[keyof typeof InquiryItemScalarFieldEnum]
 
 
 export const ReviewScalarFieldEnum = {
